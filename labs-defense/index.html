@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#eef3f8">
+  <title>Очередь на защиту · БТМО-25-6-1</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 100%/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #172a43;
+      background: #eef3f8;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(100% - 2rem, 55rem); margin: clamp(2rem, 8vh, 5rem) auto; }
+    h1, h2, p { margin: 0; }
+    header { margin-bottom: 1.6rem; }
+    .group { color: #315774; font-size: .9rem; font-weight: 650; }
+    h1 { margin: .35rem 0; font-size: clamp(2rem, 6vw, 3.7rem); line-height: 1.08; letter-spacing: -.05em; }
+    .subject, .note { color: #435b72; }
+    .release { background: #163650; color: #f7fbff; border-radius: 1.15rem; padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+    .release h2 { font-size: 1.2rem; }
+    .release p { color: #d3e2ef; }
+    #countdown { display: block; margin-top: .55rem; font-size: clamp(1.35rem, 5vw, 2rem); font-variant-numeric: tabular-nums; font-weight: 700; }
+    .labs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    article { background: #fff; border: 1px solid #d5e0ea; border-radius: 1.15rem; padding: 1.25rem; }
+    article h2 { font-size: 1.3rem; line-height: 1.2; margin-bottom: .45rem; }
+    ol { margin: .8rem 0 0; padding-left: 2rem; }
+    li { padding: .5rem .3rem; border-top: 1px solid #e4ecf2; overflow-wrap: anywhere; }
+    li::marker { color: #315774; font-weight: 650; font-variant-numeric: tabular-nums; }
+    details { margin-top: 1rem; background: #e2ebf3; padding: .85rem 1rem; border-radius: .75rem; }
+    summary { font-weight: 650; cursor: pointer; }
+    details p { margin-top: .55rem; }
+    a { color: #174e74; text-underline-offset: .15em; }
+    summary:focus-visible, a:focus-visible { outline: 2px solid #2568a0; outline-offset: 3px; }
+    code { overflow-wrap: anywhere; }
+    [hidden] { display: none !important; }
+    @media (max-width: 39rem) { .labs { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="group">БТМО-25-6-1 · Первая подгруппа</p>
+      <h1>Очередь на защиту</h1>
+      <p class="subject">Материаловедение</p>
+    </header>
+
+    <section class="release" aria-labelledby="status">
+      <h2 id="status" role="status">Списки откроются в понедельник</h2>
+      <p><time datetime="2026-12-07T10:00:00+03:00">7 декабря 2026 года, 10:00 МСК</time></p>
+      <output id="countdown" role="timer" aria-label="До открытия списков"></output>
+      <noscript><p>Для таймера и показа очереди включите JavaScript.</p></noscript>
+    </section>
+
+    <div class="labs">
+      <article aria-labelledby="lab4">
+        <h2 id="lab4">Лабораторная № 4</h2>
+        <p class="note">1-е место — Диана Пак, 3-е — Алексей Долгополов. Остальные места случайные.</p>
+        <ol id="order4" aria-label="Порядок защиты лабораторной № 4" hidden></ol>
+      </article>
+      <article aria-labelledby="lab5">
+        <h2 id="lab5">Лабораторная № 5</h2>
+        <p class="note">Все 14 мест распределяются случайно.</p>
+        <ol id="order5" aria-label="Порядок защиты лабораторной № 5" hidden></ol>
+      </article>
+    </div>
+
+    <details>
+      <summary>Как проверить жеребьёвку</summary>
+      <p>Обе очереди вычисляются из публичного значения drand, раунд <strong>34 607 812</strong>. Раунд заранее выбран по времени открытия. У всех посетителей будут одинаковые списки.</p>
+      <p><a id="beacon-link" href="https://api.drand.sh/52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971/public/34607812">Публичный раунд drand</a> · <a href="https://github.com/Inv1nced/zadachnik-oge/blob/main/labs-defense/index.html">Код жеребьёвки</a></p>
+      <p id="seed-line" hidden>Значение раунда <code id="seed"></code></p>
+    </details>
+  </main>
+
+  <script type="module">
+    const releaseTime = Date.parse("2026-12-07T10:00:00+03:00");
+    const round = 34607812;
+    const chain = "52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971";
+    const relays = ["https://api.drand.sh", "https://api2.drand.sh", "https://api3.drand.sh", "https://drand.cloudflare.com"];
+    const students = [
+      "Бешенцев Сергей",
+      "Блохин Павел",
+      "Васильева Полина",
+      "Галеев Дамир",
+      "Денисов Олег",
+      "Докукина Анна",
+      "Долгополов Алексей",
+      "Ильичева Валерия",
+      "Костина Милана",
+      "Одиноков Егор",
+      "Пак Диана",
+      "Романенко Иван",
+      "Романченко Александра",
+      "Романченко Анастасия",
+    ];
+    const first = "Пак Диана";
+    const third = "Долгополов Алексей";
+    const status = document.getElementById("status");
+    const countdown = document.getElementById("countdown");
+    const encoder = new TextEncoder();
+    let loading = false;
+    let published = false;
+    let retryAt = 0;
+
+    async function readRelay(relay) {
+      const response = await fetch(`${relay}/${chain}/public/${round}`, {
+        cache: "no-store",
+        signal: AbortSignal.timeout(7000),
+      });
+      if (!response.ok) throw new Error("Раунд пока недоступен");
+      const data = await response.json();
+      if (data.round !== round || !/^[0-9a-f]{96}$/.test(data.signature) ||
+          !/^[0-9a-f]{64}$/.test(data.randomness)) {
+        throw new Error("Некорректный ответ drand");
+      }
+      const signature = Uint8Array.from(data.signature.match(/../g), (byte) => parseInt(byte, 16));
+      const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", signature));
+      const hex = Array.from(digest, (byte) => byte.toString(16).padStart(2, "0")).join("");
+      if (hex !== data.randomness) throw new Error("Ответ не прошёл проверку");
+      return hex;
+    }
+
+    function getRandomness() {
+      const counts = new Map();
+      return new Promise((resolve, reject) => {
+        let pending = relays.length;
+        for (const relay of relays) {
+          readRelay(relay)
+            .then((seed) => {
+              const count = (counts.get(seed) ?? 0) + 1;
+              counts.set(seed, count);
+              if (count === 2) resolve(seed);
+            })
+            .catch(() => {})
+            .finally(() => {
+              if (--pending === 0) reject(new Error("Два зеркала пока не подтвердили раунд"));
+            });
+        }
+      });
+    }
+
+    async function shuffle(names, seed, lab) {
+      const order = [...names];
+      let counter = 0;
+
+      for (let i = order.length - 1; i > 0; i--) {
+        const size = i + 1;
+        const limit = 2 ** 32 - (2 ** 32 % size);
+        let value;
+        do {
+          const input = encoder.encode(`misis-defense-v1:${seed}:${lab}:${counter++}`);
+          value = new DataView(await crypto.subtle.digest("SHA-256", input)).getUint32(0);
+        } while (value >= limit);
+        const j = value % size;
+        [order[i], order[j]] = [order[j], order[i]];
+      }
+
+      return order;
+    }
+
+    async function makeOrders(seed) {
+      const available = students.filter((name) => name !== first && name !== third);
+      const [fourth, fifth] = await Promise.all([
+        shuffle(available, seed, 4),
+        shuffle(students, seed, 5),
+      ]);
+      fourth.unshift(first);
+      fourth.splice(2, 0, third);
+      return [fourth, fifth];
+    }
+
+    function renderOrder(id, names) {
+      const list = document.getElementById(id);
+      list.replaceChildren(...names.map((name) => {
+        const item = document.createElement("li");
+        item.textContent = name;
+        return item;
+      }));
+      list.hidden = false;
+    }
+
+    async function publish() {
+      loading = true;
+      status.textContent = "Получаем значение для жеребьёвки";
+      try {
+        const seed = await getRandomness();
+        const [fourth, fifth] = await makeOrders(seed);
+        renderOrder("order4", fourth);
+        renderOrder("order5", fifth);
+        document.getElementById("seed").textContent = seed;
+        document.getElementById("seed-line").hidden = false;
+        status.textContent = "Списки открыты";
+        published = true;
+        clearInterval(timer);
+      } catch {
+        status.textContent = "Ждём ответ от drand. Страница обновится автоматически";
+        retryAt = Date.now() + 4000;
+      } finally {
+        loading = false;
+      }
+    }
+
+    function tick() {
+      if (published) return;
+      const seconds = Math.ceil((releaseTime - Date.now()) / 1000);
+      if (seconds > 0) {
+        const clock = [Math.floor(seconds / 3600) % 24, Math.floor(seconds / 60) % 60, seconds % 60]
+          .map((n) => String(n).padStart(2, "0")).join(":");
+        countdown.textContent = seconds >= 86400 ? `${Math.floor(seconds / 86400)} дн. · ${clock}` : clock;
+        return;
+      }
+      countdown.hidden = true;
+      if (!loading && Date.now() >= retryAt) void publish();
+    }
+
+    const timer = setInterval(tick, 1000);
+    tick();
+  </script>
+</body>
+</html>
