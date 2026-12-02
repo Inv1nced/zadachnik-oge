@@ -50,8 +50,8 @@
     </header>
 
     <section class="release" aria-labelledby="status">
-      <h2 id="status" role="status">Списки откроются в понедельник</h2>
-      <p><time datetime="2026-12-07T10:00:00+03:00">7 декабря 2026 года, 10:00 МСК</time></p>
+      <h2 id="status" role="status">Списки откроются в пятницу</h2>
+      <p><time datetime="2026-12-04T00:00:00+03:00">4 декабря 2026 года, 00:00 МСК</time></p>
       <output id="countdown" role="timer" aria-label="До открытия списков"></output>
       <noscript><p>Для таймера и показа очереди включите JavaScript.</p></noscript>
     </section>
@@ -71,15 +71,15 @@
 
     <details>
       <summary>Как проверить жеребьёвку</summary>
-      <p>Обе очереди вычисляются из публичного значения drand, раунд <strong>34 607 812</strong>. Раунд заранее выбран по времени открытия. У всех посетителей будут одинаковые списки.</p>
-      <p><a id="beacon-link" href="https://api.drand.sh/52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971/public/34607812">Публичный раунд drand</a> · <a href="https://github.com/Inv1nced/zadachnik-oge/blob/main/labs-defense/index.html">Код жеребьёвки</a></p>
+      <p>Обе очереди вычисляются из публичного значения drand, раунд <strong>34 509 412</strong>. Раунд заранее выбран по времени открытия. У всех посетителей будут одинаковые списки.</p>
+      <p><a id="beacon-link" href="https://api.drand.sh/52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971/public/34509412">Публичный раунд drand</a> · <a href="https://github.com/Inv1nced/zadachnik-oge/blob/main/labs-defense/index.html">Код жеребьёвки</a></p>
       <p id="seed-line" hidden>Значение раунда <code id="seed"></code></p>
     </details>
   </main>
 
   <script type="module">
-    const releaseTime = Date.parse("2026-12-07T10:00:00+03:00");
-    const round = 34607812;
+    const releaseTime = Date.parse("2026-12-04T00:00:00+03:00");
+    const round = 34509412;
     const chain = "52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971";
     const relays = ["https://api.drand.sh", "https://api2.drand.sh", "https://api3.drand.sh", "https://drand.cloudflare.com"];
     const students = [
