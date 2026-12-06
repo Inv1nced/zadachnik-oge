@@ -205,7 +205,7 @@
   guide.src = new URL('frog-guide.js?v=ai-1', base).href;
   guide.onload = () => {
     const helper = document.createElement('script');
-    helper.src = new URL('frog-helper.js?v=study-rail-1', base).href;
+    helper.src = new URL('frog-helper.js?v=frog-mama-1', base).href;
     body.append(helper);
   };
   body.append(guide);
