@@ -6,11 +6,11 @@ const root = new URL('.', document.currentScript.src);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const frog = document.createElement('aside');
 frog.className = 'oge-frog';
-frog.setAttribute('aria-label', 'Лягушка — ИИ-помощник по физике');
+frog.setAttribute('aria-label', 'Лягушка-мама — ИИ-помощник по физике');
 frog.innerHTML = `
-  <section id="frog-chat" class="frog-bubble" hidden aria-label="Лягушка — ИИ-помощник">
+  <section id="frog-chat" class="frog-bubble" hidden aria-label="Лягушка-мама — ИИ-помощник">
     <header>
-      <strong>Лягушка · ИИ по физике</strong>
+      <strong>Лягушка-мама · ИИ по физике</strong>
       <button class="frog-close" type="button" aria-label="Закрыть помощника">×</button>
     </header>
     <div class="frog-chat-log" aria-label="Переписка" tabindex="0" hidden></div>
@@ -28,7 +28,19 @@ frog.innerHTML = `
       <p class="frog-status" role="status" aria-atomic="true"></p>
     </form>
   </section>
-  <button class="frog-body" type="button" aria-controls="frog-chat" aria-expanded="false" aria-label="Задать вопрос лягушке"><svg viewBox="0 0 128 96" aria-hidden="true"><g class="frog-sprite"><path fill="#41424d" d="M24 4h24v8h32V4h24v8h8v24h8v16h8v28h-8v8H8v-8H0V52h8V36h8V12h8z"/><path fill="#86b75d" d="M24 16h24v4h32v-4h24v24h8v16h8v20h-8v8H16v-8H8V56h8V40h8z"/><path fill="#38a16c" d="M8 60h8v12h16v12h24V72h16v12h24V72h16V60h8v16h-8v8H16v-8H8z"/><path fill="#c9ff72" d="M16 40h8v12H12v-8h4zM104 40h8v4h4v8h-12zM8 56h8v8H8zM112 56h8v8h-8zM52 64h24v12H52z"/><rect x="56" y="76" width="16" height="8" fill="#c4db59"/><g class="frog-eye"><path fill="#fffde7" d="M24 12h20v4h4v16h-4v4H24v-4h-4V16h4z"/><g class="frog-pupil"><rect x="29" y="20" width="10" height="12" rx="2" fill="#344f50"/><rect x="30" y="20" width="4" height="4" fill="#fff"/><rect x="35" y="28" width="2" height="2" fill="#b8e5d8"/></g></g><g class="frog-eye"><path fill="#fffde7" d="M84 12h20v4h4v16h-4v4H84v-4h-4V16h4z"/><g class="frog-pupil"><rect x="89" y="20" width="10" height="12" rx="2" fill="#344f50"/><rect x="90" y="20" width="4" height="4" fill="#fff"/><rect x="95" y="28" width="2" height="2" fill="#b8e5d8"/></g></g><path fill="#e9a896" d="M28 44h10v5H28zM90 44h10v5H90z"/><path class="frog-smile" fill="#364953" d="M52 47h4v6h16v-6h4v8h-4v3H56v-3h-4z"/><g class="frog-open-mouth"><rect x="52" y="48" width="24" height="16" fill="#364953"/><rect x="58" y="58" width="12" height="6" fill="#e69c9f"/></g><path fill="#364953" d="M28 68h6v12h-6zM94 68h6v12h-6z"/></g></svg><span class="frog-name">Задать вопрос</span></button>`;
+  <button class="frog-body" type="button" aria-controls="frog-chat" aria-expanded="false" aria-label="Задать вопрос лягушке-маме"><svg viewBox="0 0 128 96" aria-hidden="true"><g class="frog-sprite"><path fill="#41424d" d="M24 4h24v8h32V4h24v8h8v24h8v16h8v28h-8v8H8v-8H0V52h8V36h8V12h8z"/><path fill="#86b75d" d="M24 16h24v4h32v-4h24v24h8v16h8v20h-8v8H16v-8H8V56h8V40h8z"/><path fill="#38a16c" d="M8 60h8v12h16v12h24V72h16v12h24V72h16V60h8v16h-8v8H16v-8H8z"/><path fill="#c9ff72" d="M16 40h8v12H12v-8h4zM104 40h8v4h4v8h-12zM8 56h8v8H8zM112 56h8v8h-8zM52 64h24v12H52z"/><rect x="56" y="76" width="16" height="8" fill="#c4db59"/><g class="frog-eye"><path fill="#fffde7" d="M24 12h20v4h4v16h-4v4H24v-4h-4V16h4z"/><g class="frog-pupil"><rect x="29" y="20" width="10" height="12" rx="2" fill="#344f50"/><rect x="30" y="20" width="4" height="4" fill="#fff"/><rect x="35" y="28" width="2" height="2" fill="#b8e5d8"/></g></g><g class="frog-eye"><path fill="#fffde7" d="M84 12h20v4h4v16h-4v4H84v-4h-4V16h4z"/><g class="frog-pupil"><rect x="89" y="20" width="10" height="12" rx="2" fill="#344f50"/><rect x="90" y="20" width="4" height="4" fill="#fff"/><rect x="95" y="28" width="2" height="2" fill="#b8e5d8"/></g></g><path fill="#e9a896" d="M28 44h10v5H28zM90 44h10v5H90z"/><path class="frog-smile" fill="#364953" d="M52 47h4v6h16v-6h4v8h-4v3H56v-3h-4z"/><g class="frog-open-mouth"><rect x="52" y="48" width="24" height="16" fill="#364953"/><rect x="58" y="58" width="12" height="6" fill="#e69c9f"/></g><path fill="#364953" d="M28 68h6v12h-6zM94 68h6v12h-6z"/>
+      <g class="frog-bow">
+        <path fill="#743450" d="M47 4h8v3h5v3h8V7h5V4h8v4h3v14h-3v4h-8v-3h-5v-3h-8v3h-5v3h-8v-4h-3V8h3z"/>
+        <path fill="#f47eab" d="M48 8h6v3h5v8h-5v3h-6zM74 8h6v14h-6v-3h-5v-8h5z"/>
+        <path fill="#ffb5ce" d="M50 9h4v3h-4zM74 9h4v3h-4z"/>
+        <rect x="61" y="12" width="6" height="6" fill="#ffc9d9"/>
+      </g>
+      <g class="frog-brooch">
+        <path fill="#61503a" d="M81 63h8v4h4v8h-4v4h-8v-4h-4v-8h4z"/>
+        <path fill="#ffe484" d="M83 65h4v4h4v4h-4v4h-4v-4h-4v-4h4z"/>
+        <rect x="83" y="69" width="4" height="4" fill="#d48643"/>
+      </g>
+    </g></svg><span class="frog-name">Задать вопрос</span></button>`;
 document.body.append(frog);
 const body = frog.querySelector('.frog-body');
 const bubble = frog.querySelector('.frog-bubble');
