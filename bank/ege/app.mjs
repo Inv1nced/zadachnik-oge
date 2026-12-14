@@ -189,7 +189,7 @@ function showPractice() {
     <header class="hero bank-hero">
       <div class="bank-intro"><h1 tabindex="-1">${escapeHTML(lesson?.title ?? 'Задачи по физике')}</h1>
         <p class="lead">Выбери тему, реши задачу самостоятельно или открой её на доске для разбора.</p>
-        ${section.id === 'mechanics' && !lesson ? '<a class="btn primary" href="https://invariant-student-mechanics.density-experiment-work.workers.dev/">Механика для учеников · Войти</a>' : ''}
+        ${section.id === 'mechanics' && !lesson ? '<a class="btn primary" href="mechanics/ege-bank.html?block=mechanics">Открыть механику · 2 270 задач</a>' : ''}
         ${lesson ? `<a class="bank-text-link" href="${escapeHTML(lessonURL(lesson.id))}">К уроку</a>` : ''}
       </div>
       ${resume ? `<aside class="bank-resume"><span>Продолжить практику</span>${resume}</aside>` : practiceStats(modules.flatMap(module => module.blocks))}
@@ -733,3 +733,4 @@ load().catch(() => {
   view.innerHTML = `${mainHeading('Задачник ЕГЭ не загрузился')}<button class="btn" type="button">Обновить</button>`;
   view.querySelector('button').addEventListener('click', () => location.reload());
 });
+
