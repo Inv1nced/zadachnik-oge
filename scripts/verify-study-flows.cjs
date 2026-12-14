@@ -10,7 +10,7 @@ const { execFileSync } = require('node:child_process');
 const { chromium } = require('playwright-core');
 const { checkEntryRoutes, checkEntryInteraction, checkExamPreference } = require('./verify-entry.cjs');
 
-const {checkEgeBank} = require('../ege-bank/tests/verify_browser.cjs');
+const {checkEgeBank} = require('../ege-bank/tests/verify_access.cjs');
 
 const root = path.resolve(__dirname, '..');
 const prefix = '/zadachnik-oge/';

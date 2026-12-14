@@ -194,7 +194,9 @@ async function checkExamPreference(browser, base) {
     await freshTab.getByRole('heading', {name:'Выбери свой экзамен'}).waitFor();
     await freshTab.close();
 
+    const login = await require('../ege-bank/tests/verify_access.cjs').installTestBank(page);
     await switcher.getByRole('link', {name:'ЕГЭ'}).click();
+    await login();
     await page.waitForURL(base+'ege-bank.html');
     assert.equal(await switcher.getByRole('link', {name:'ЕГЭ'}).getAttribute('aria-current'), 'page');
 
