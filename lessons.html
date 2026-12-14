@@ -8,7 +8,10 @@
   <link rel="stylesheet" href="lessons/course.css">
   <link rel="stylesheet" href="site-shell.css?v=study-rail-1">
   <script src="site-shell.js?v=frog-mama-1" defer></script>
-  <script type="module" src="lessons/course.js?v=study-rail-1"></script>
+  <script type="module">
+    if (new URLSearchParams(location.search).get('exam')==='ege') await (await import('./mechanics/access.mjs')).unlocked;
+    await import('./lessons/course.js?v=study-rail-1');
+  </script>
 </head>
 <body data-page="lessons">
   <header class="site-header">

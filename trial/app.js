@@ -21,6 +21,7 @@ const statusMessages = {
 
 async function openBranch(name, deepLink) {
   if (!Object.hasOwn(branches, name) || ui.open) return;
+  if (name === 'ege') await (await import('../mechanics/access.mjs')).unlocked;
   const status = byId(ui.mode === 'intro' ? 'load-status' : 'error-status');
   const buttons = [...root.querySelectorAll('[data-branch]')];
   ui.open = name;

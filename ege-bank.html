@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="ru" data-theme="light">
-<head>
+<html data-locked lang="ru" data-theme="light">
+<head><meta name="edition" content="6008932f4b7305d5e310b3fd6e466c3c4a3cb4df0809571c">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="description" content="Задачник ЕГЭ по физике INVARIANT. Задачи по школьным темам и по номерам экзамена.">
@@ -12,19 +12,39 @@
   <link rel="stylesheet" href="wordmark.css?v=study-rail-1">
   <link rel="stylesheet" href="study-bank.css?v=shared-1">
   <link rel="stylesheet" href="study-interface.css?v=study-rail-2">
-  <link rel="stylesheet" href="bank/ege/styles.css?v=practice-first-2">
+  <link rel="stylesheet" href="mechanics/bank/ege/styles.css?v=ege-topic-panel-2">
   <script src="site-shell.js?v=frog-mama-1" defer></script>
-  <script src="bank/ege/board-host.js" defer></script>
-  <script type="module" src="bank/ege/app.mjs?v=open-mechanics-1"></script>
-</head>
+  <script src="mechanics/bank/ege/board-host.js?v=ege-practice-3" defer></script>
+  <script src="mechanics/assignment-code.js?v=ege-practice-2" defer></script>
+  <script src="mechanics/study-drafts.js?v=ege-practice-2" defer></script>
+  <script type="module" src="mechanics/access.mjs"></script>
+<meta name="invariant-local-fipi" content="mechanics/data/"><meta name="robots" content="noindex,nofollow"></head>
 <body class="study-site ege-bank">
+<style>
+html[data-locked] body>:not(#unlock){display:none!important}
+html:not([data-locked]) #unlock{display:none!important}
+#unlock{max-width:390px;margin:12vh auto 0;padding:26px;display:grid;gap:18px;font:16px/1.45 Onest,system-ui,sans-serif}
+#unlock strong{color:#8960ed;letter-spacing:.13em;font-size:13px}
+#unlock h1{font-size:32px;line-height:1.15;margin:0}
+#unlock input[type=password],#unlock button{width:100%;padding:14px;border:1px solid #9893b2;border-radius:12px;box-sizing:border-box;font:inherit}
+#unlock button{background:#633fd0;color:white;cursor:pointer;border:none}
+#unlock output{font-size:14px}#signout{background:none;color:inherit;font:inherit;border:none;cursor:pointer;padding:6px}
+</style>
+<form id="unlock" method="post">
+<strong>INVARIANT</strong><h1>Задачник ЕГЭ</h1>
+<label>Пароль для учеников<input name="pass" type="password" autocomplete="current-password" required></label>
+<label><input name="keep" type="checkbox"> Запомнить меня на 30 дней</label>
+<button disabled type="submit">Войти</button><output role="status"></output>
+<a href="index.html?choose=1">Выбрать экзамен</a>
+</form>
+
   <div class="app">
     <div class="topbar">
       <a class="brand" href="index.html?choose=1" aria-label="INVARIANT · Выбрать экзамен"><span class="physics-wordmark"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/invariant-wordmark-still.png?v=chrome-1"><img src="assets/invariant-wordmark.svg?v=chrome-1" alt="INVARIANT" width="333" height="39"></picture></span></a>
       <nav class="exam-switch" aria-label="Курс по физике">
         <a href="oge.html" data-exam-choice="oge">ОГЭ</a>
         <a href="ege-bank.html" data-exam-choice="ege" aria-current="page">ЕГЭ</a>
-      </nav>
+      </nav><button id="signout" type="button">Выйти</button>
     </div>
     <main id="ege-bank-content" tabindex="-1"><p class="foot" role="status">Загружаем банк задач…</p></main>
     <details class="ege-personal foot" data-personal-bank hidden>
@@ -84,4 +104,3 @@
 
 </body>
 </html>
-

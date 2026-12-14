@@ -31,6 +31,9 @@
       </div>
     </form>
   </dialog>
-  <script type="module" src="mocks/app.mjs"></script>
+  <script type="module">
+    if (new URLSearchParams(location.search).get('exam')!=='oge') await (await import('./mechanics/access.mjs')).unlocked;
+    await import('./mocks/app.mjs');
+  </script>
 </body>
 </html>
