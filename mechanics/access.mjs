@@ -23,9 +23,22 @@ function remember(value){
  });
 }
 async function read(name,key){
- const response=await fetch(new URL('./data/'+name,import.meta.url));
- if(!response.ok)throw Error('fetch');
- const data=await decrypt(key,name,new Uint8Array(await response.arrayBuffer()));
+ const url=new URL('./data/'+name,import.meta.url);
+ let bytes;
+ for(let attempt=0;attempt<2;attempt++){
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),attempt?45000:18000);
+  try{
+   if(attempt)url.searchParams.set('retry','1');
+   const response=await fetch(url,{signal:controller.signal});
+   if(!response.ok)throw Error('fetch');
+   bytes=new Uint8Array(await response.arrayBuffer());
+   break;
+  }catch(error){
+   if(attempt)throw error;
+  }finally{clearTimeout(timer)}
+ }
+ const data=await decrypt(key,name,bytes);
  return new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
 }
 export const unpack=name=>read(name,active);
@@ -61,19 +74,36 @@ async function enter(saved){
   document.documentElement.removeAttribute('data-locked');
   done();
   if(main){
-   const app=await import('../bank/ege/app.mjs?v=unified-1');
-   await app.start(bank,subjects);
+   const url=new URL(location.href);
+   const compact=url.searchParams.get('lite')==='1';
+   const view=document.querySelector('#ege-bank-content');
+   const initial=view.firstElementChild;
+   const retry=()=>{
+    if(!compact){
+     url.searchParams.set('lite','1');
+     location.replace(url.href);
+    }else{
+     url.searchParams.delete('lite');
+     view.innerHTML='<p>Не удалось загрузить ЕГЭ.</p><a class="btn">Попробовать снова</a>';
+     view.querySelector('a').href=url.href;
+    }
+   };
+   const timer=setTimeout(()=>{if(initial===view.firstElementChild)retry()},compact?45000:15000);
+   try{
+    const app=await (compact?import('../bank/ege/compact.mjs'):import('../bank/ege/app.mjs?v=unified-1'));
+    await app.start(bank,subjects);
+   }catch{retry()}finally{clearTimeout(timer)}
   }
  }catch(e){
   if(active){document.querySelector('#ege-bank-content').textContent='Ошибка загрузки. Обновите страницу.';return}
-  if(saved)await remember(null).catch(()=>{});
+  if(saved&&e.name==='OperationError')await remember(null).catch(()=>{});
   msg.textContent=e.name==='OperationError'?(saved?'Введите пароль заново.':'Неверный пароль или повреждены данные.'):'Не удалось загрузить задачи. Проверьте соединение и обновите браузер.';
   form.elements.pass.value='';
  }finally{submit.disabled=false}
 }
 form.onsubmit=e=>{e.preventDefault();if(!submit.disabled)enter()};
 async function restore(){try{
- const saved=await remember();
+ const saved=await Promise.race([remember(),new Promise(resolve=>setTimeout(resolve,3000))]);
  if(saved&&saved.until>Date.now()&&(saved.keep||saved.token===sessionStorage.getItem(id)))await enter(saved);
  else if(saved?.until<=Date.now())await remember(null);
 }catch{}
