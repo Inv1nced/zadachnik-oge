@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Интерактивная подготовка к защите лабораторной работы № 5 по термообработке стали 40Х.">
+<title>Сталь 40Х · Защита лабораторной № 5</title>
+<style>
+:root{color-scheme:light;--ink:#131d32;--muted:#4e5e76;--paper:#f0f3f8;--line:#d6deea;--blue:#234cd8;--dark:#121d34;--warm:#ffba76;--white:#fff;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:var(--paper);color:var(--ink)}button,a,input,select{font:inherit}button{cursor:pointer}a{color:var(--blue)}:focus-visible{outline:3px solid #bc510b;outline-offset:3px}p,li{line-height:1.6}p{margin:.5em 0 1em}h1,h2,h3{line-height:1.13;margin:0 0 .45em;letter-spacing:-.035em}h2{font-size:clamp(2rem,4vw,3rem)}h3{font-size:1.4rem}small,.quiet{color:var(--muted)}[hidden]{display:none!important}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}.bar{position:sticky;z-index:5;top:0;background:#f7f9fdfa;border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}.bar .wrap{display:flex;align-items:center;gap:26px;min-height:62px}.brand{font-weight:850;text-decoration:none;color:var(--ink);white-space:nowrap}.bar nav{display:flex;gap:21px;overflow:auto;white-space:nowrap;scrollbar-width:thin}.bar nav a{padding:10px 0;text-decoration:none;color:var(--muted);font-size:.87rem;font-weight:700}.bar a:hover{color:var(--blue)}
+.hero{background:var(--dark);color:white;overflow:hidden}.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:28px;min-height:530px;padding:52px 0}.eyebrow{font-size:.8rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:#526383}.hero .eyebrow{color:#aabdf5}.hero h1{font-size:clamp(3.9rem,8vw,7.4rem);line-height:.95;margin:.13em 0 .18em}.hero h1 span{color:var(--warm)}.hero .lead{max-width:45ch;color:#dfe7fb;font-size:clamp(1.05rem,2vw,1.3rem)}.hero figure{margin:0;background:#182745;border:1px solid #3b4e74;padding:17px;border-radius:20px;box-shadow:0 20px 70px #080f24a0}.hero figure canvas{width:100%;height:295px;display:block;border-radius:11px}.hero figcaption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.81rem;color:#c5d3f6;padding-top:12px}.actions,.choices{display:flex;flex-wrap:wrap;gap:9px}.button,.choices button{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:.62rem .95rem;border-radius:9px;background:var(--white);border:1px solid var(--line);color:var(--ink);font-weight:750;text-decoration:none}.button:hover,.choices button:hover{border-color:var(--blue)}.primary,.choices button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}.hero .primary{background:var(--warm);border-color:var(--warm);color:#25190f}.hero .secondary{background:transparent;color:#fff;border-color:#687da9}
+main section{padding:52px 0;border-bottom:1px solid var(--line)}.intro{max-width:76ch;color:var(--muted)}.panel,.card{border:1px solid var(--line);border-radius:16px;background:white;padding:clamp(15px,3vw,26px)}.panel{margin:17px 0}.grid{display:grid;gap:13px;grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0}.split{display:grid;gap:20px;grid-template-columns:1.1fr 1fr;align-items:start}.cards2{grid-template-columns:repeat(2,minmax(0,1fr))}.card p:last-child,.panel p:last-child{margin-bottom:0}.callout{border-left:4px solid var(--blue);padding:11px 15px;background:#e6edfe;border-radius:3px 10px 10px 3px;margin:17px 0}.callout.warn{border-color:#b65a19;background:#fff0df}.tag{display:inline-block;font-size:.8rem;font-weight:800;padding:4px 8px;background:#e6edfe;color:#2141a4;border-radius:5px}.lab-canvas{display:block;width:100%;height:240px;border-radius:10px;background:#142442}.cycle{display:block;width:100%;height:130px;margin-top:12px}.chart{display:block;width:100%;height:290px;border-radius:8px}.steps{padding-left:1.5rem}.steps li{padding-left:.24rem;margin:.5rem 0}.stage{min-height:6.5em}.phase{padding:5px 8px;border-radius:5px;background:#edf2ff;display:inline-block;margin-bottom:8px;font-weight:750}.formula{font:700 1rem/1.6 ui-monospace,Menlo,monospace;background:#eff3f9;padding:9px 12px;border-radius:8px;overflow-wrap:anywhere}.scroller{overflow-x:auto;border-radius:10px;border:1px solid var(--line);margin-top:12px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.91rem}th,td{text-align:left;padding:.62rem .76rem;white-space:nowrap;border-bottom:1px solid var(--line)}th{background:#e8eef9}tr:last-child td{border-bottom:0}tr.selected td{background:#e6edfe}.point{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:13px 0}.point div{background:#edf2fb;border-radius:7px;padding:8px;min-width:0}.point strong,.point small{display:block}.point strong{overflow-wrap:anywhere}.point small{font-size:.76rem}input[type=range]{width:100%;accent-color:var(--blue)}.control{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:9px 0}.timer{font:800 1.45rem ui-monospace,monospace}.trainer{max-width:800px}.trainer textarea{font:inherit;width:100%;min-height:85px;padding:10px;border:1px solid #aebbd0;border-radius:8px;resize:vertical;margin:6px 0 12px}.trainer .response{padding:13px;background:#e9efff;border-radius:8px;margin:12px 0}.question{min-height:2.5em}.q-actions{margin-top:16px}.test-option{display:block;padding:9px;border-radius:8px;background:#edf2f9;margin:6px 0}.test-option input{margin-right:8px;accent-color:var(--blue)}details{border-bottom:1px solid var(--line);padding:.8rem 0}summary{cursor:pointer;font-weight:750;line-height:1.4}details:last-child{border-bottom:0}summary+ p{padding-left:1.1rem}.foot{padding:28px 0;color:var(--muted)}.progress{min-height:1.5em;color:var(--muted);font-size:.9rem}.source-list{padding-left:1.25rem}
+@media(max-width:810px){.hero .wrap,.split{grid-template-columns:1fr}.hero .wrap{padding:40px 0}.hero figure canvas{height:232px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bar .wrap{gap:15px}.bar nav{gap:14px}}
+@media(max-width:490px){.wrap{width:calc(100% - 28px)}.grid{grid-template-columns:1fr}.point{grid-template-columns:repeat(3,minmax(0,1fr))}.hero figure canvas{height:190px}main section{padding:36px 0}.chart{height:220px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><a class="brand" href="#top">МИСИС / ЛР 5</a><nav aria-label="Разделы"><a href="#base">Термины</a><a href="#process">Ход работы</a><a href="#data">Результаты</a><a href="#tensile">Растяжение</a><a href="#defense">Защита</a><a href="#questions">Контрольные</a><a href="#test">Тест</a></nav></div></header>
+<div id="top" class="hero"><div class="wrap"><div><div class="eyebrow">Материаловедение · лабораторная № 5</div><h1>Сталь <span>40Х</span></h1><p class="lead">Как нагрев и охлаждение меняют структуру стали и что сказать об этом на защите.</p><div class="actions"><a class="button primary" href="#base">Разобраться с нуля ↓</a><a class="button secondary" href="#defense">Сразу к защите</a></div></div><figure><canvas id="heroMicro" role="img" aria-label="Схематические пакеты реек мартенсита и выделение частиц карбидов при отпуске"></canvas><figcaption><span>Мартенсит → карбиды при отпуске</span><span>Схема микроструктуры</span></figcaption></figure></div></div>
+<main class="wrap">
+<section id="base"><h2>Сначала — что внутри стали</h2><p class="intro"><strong>40Х</strong> — конструкционная легированная сталь. Число 40 означает около 0,40% углерода, буква Х — хром. По ГОСТ 4543 массовая доля углерода 0,36–0,44%, хрома 0,80–1,10%. Хром повышает прокаливаемость: при подходящем охлаждении мартенсит образуется глубже в сечении.</p>
+<div class="grid">
+<article class="card"><h3>Феррит</h3><p>Твёрдый раствор малого количества углерода в α-железе. Обычно мягкий и пластичный. На схеме отжига — светлые области.</p></article>
+<article class="card"><h3>Цементит и перлит</h3><p>Цементит Fe₃C — твёрдый карбид железа. Перлит — смесь феррита и цементита, обычно в виде чередующихся пластинок. На схеме — штрихованные колонии.</p></article>
+<article class="card"><h3>Аустенит</h3><p>Твёрдый раствор углерода в γ-железе. При достаточном нагреве исходные структуры превращаются в аустенит. Небольшая его часть может сохраниться после закалки.</p></article>
+<article class="card"><h3>Мартенсит</h3><p>Пересыщенный углеродом твёрдый раствор на основе α-железа. При быстром охлаждении аустенита углерод почти не успевает перераспределиться. Искажённая решётка и развитая субструктура делают сталь твёрдой.</p></article>
+<article class="card"><h3>A<sub>c1</sub> и A<sub>c3</sub></h3><p>Критические температуры при нагреве. У доэвтектоидной стали около A<sub>c1</sub> начинает образовываться аустенит, у A<sub>c3</sub> заканчивается превращение феррита в аустенит.</p></article>
+<article class="card"><h3>Твёрдость, прочность, вязкость</h3><p>Твёрдость — сопротивление вдавливанию. Прочность показывает, какое напряжение выдерживает металл. Пластичность — способность деформироваться до разрушения. Ударная вязкость характеризует сопротивление разрушению от удара.</p></article>
+</div>
+<div class="callout"><strong>Фраза для защиты.</strong> Режим термообработки меняет микроструктуру. Микроструктура определяет, насколько сталь твёрдая, прочная, пластичная и устойчивая к удару.</div></section>
+
+<section id="process"><h2>Что делали в лабораторной</h2><p class="intro">Сравнивали сталь 40Х после отжига, нормализации, закалки и отпусков при разных температурах. Проверяли, как режим связан со структурой и механическими свойствами.</p>
+<div class="panel"><div class="choices" id="modes" aria-label="Режим обработки"><button data-mode="anneal" aria-pressed="false">Отжиг</button><button data-mode="normal" aria-pressed="false">Нормализация</button><button data-mode="quench" aria-pressed="true">Закалка</button><button data-mode="temper" aria-pressed="false">Отпуск</button></div>
+<div class="split" style="margin-top:16px"><div><canvas class="lab-canvas" id="micro" role="img" aria-label="Схема микроструктуры на выбранном этапе"></canvas><small>Условная схема · приближённые этапы</small><canvas class="cycle" id="cycle" role="img" aria-label="Схема нагрева, выдержки и охлаждения"></canvas></div><div><span class="phase" id="modePhase"></span><h3 id="modeTitle"></h3><p class="stage" id="modeText"></p><div class="actions"><button id="modePlay" class="button primary">▶ Проиграть режим</button><button id="modeNext" class="button">Следующий этап</button></div></div></div></div>
+<ol class="steps">
+<li><strong>Назначили режимы.</strong> В конспекте для отжига, нормализации и закалки записано 850 °C. По методичке для доэвтектоидной стали нагрев выбирают по справочному A<sub>c3</sub> с запасом 30–50 °C.</li>
+<li><strong>Нагрев, выдержка, охлаждение.</strong> Нагрев доводит образец до нужной температуры, выдержка даёт температуре выровняться по сечению и превращениям пройти. По методичке ориентир нагрева — 1 мин на 1 мм толщины или диаметра, выдержка при аустенизации — ⅕ времени нагрева. Это учебная оценка. Точное время зависит от размеров, формы, печи и цели обработки.</li>
+<li><strong>Сравнили три способа охлаждения.</strong> С печью — отжиг, на воздухе — нормализация, быстро в масле — закалка по вашей таблице. Затем отдельно сравнили режимы отпуска предварительно закалённой стали.</li>
+<li><strong>Сопоставили микроструктуру.</strong> Для наблюдения методичка предписывает подготовить шлиф и изучить его при ×400–600. В тетради есть схемы феррита и перлита, мартенсита и структур отпуска. Шлиф шлифуют, полируют и травят, чтобы проявить составляющие и границы.</li>
+<li><strong>Сопоставили свойства.</strong> В таблицу занесли твёрдость и данные испытаний на растяжение и ударный изгиб. На образце для растяжения разобрали диаграмму для отпуска 600 °C. На общем графике проследили изменение свойств с температурой отпуска.</li>
+</ol>
+<div class="callout warn"><strong>На защите уточни источник режима.</strong> В общей методичке указаны вода, измерение по Роквеллу (HRC) и выдержка при отпуске около 45 мин. В вашей таблице — масло, столбец HB и основная серия отпуска 1 ч. Для вопроса «что было у вас» опирайся на свою таблицу. HB и HRC — разные шкалы. По записям можно уверенно сказать «разбирали данные испытаний». О том, какие операции делал лично, говори по памяти.</div></section>
+
+<section id="data"><h2>Что показали ваши данные</h2><p class="intro">Выбери свойство и температуру. Основная кривая построена для отпуска 1 ч. Особый режим 500 °C, 10 ч отмечен отдельной точкой на графике KCU.</p>
+<div class="panel"><div class="choices" id="metrics" aria-label="Показатель для графика">
+<button data-metric="0" aria-pressed="true">HB</button><button data-metric="1" aria-pressed="false">σ₀,₂</button><button data-metric="2" aria-pressed="false">σᵥ</button><button data-metric="3" aria-pressed="false">δ</button><button data-metric="4" aria-pressed="false">KCU</button></div>
+<canvas id="properties" class="chart" role="img" aria-label="График свойства от температуры отпуска"></canvas>
+<label for="temperature"><strong>Температура отпуска · <output id="tempOut">600 °C</output></strong></label><input id="temperature" type="range" min="200" max="700" step="100" value="600">
+<div class="point" id="point" aria-label="Показатели при выбранной температуре"></div><p id="metricText"></p><p id="tempStructure"></p><p id="dataNote" class="quiet"></p></div>
+<div class="grid">
+<article class="card"><h3>Отжиг и нормализация</h3><p>143 → 179 HB, σ<sub>в</sub> 598,6 → 635 МПа. Воздух охлаждает быстрее печи, феррито-перлитная структура становится более дисперсной, твёрдость и прочность растут.</p></article>
+<article class="card"><h3>Закалка и отпуск</h3><p>После закалки в масле — 600 HB. В серии 1 ч от 200 до 700 °C твёрдость падает с 566 до 218 HB, σ<sub>в</sub> — с 1720 до 720 МПа, δ растёт с 7,0 до 20,5%.</p></article>
+<article class="card"><h3>Одинаковые 500 °C</h3><p>KCU за 1 ч — 0,9112 МДж/м², за 10 ч — 0,5364 МДж/м². Это согласуется с отпускной хрупкостью II рода. Для уверенного объяснения проверь режим охлаждения и повторяемость.</p></article></div>
+<details><summary>Таблица из тетради</summary><div class="scroller"><table><thead><tr><th>Режим</th><th>HB</th><th>Текучесть, МПа</th><th>σ<sub>в</sub>, МПа</th><th>δ, %</th><th>KCU, МДж/м²</th></tr></thead><tbody id="labRows"></tbody></table></div><p class="quiet">Две записи в ячейке сохранены через косую черту. Для кривых усреднены пары при 300, 400 и 600 °C. KCU при 200, 300 и 400 °C округлена. Диапазоны KCU после отжига и нормализации частично обрезаны на фото. Для ψ (относительного сужения) исходных значений на фото нет.</p></details>
+<details><summary>Как переносить точки в отчёт и читать общий график</summary><p>По горизонтали — температура отпуска. Для HB, напряжений, δ и KCU используются свои вертикальные шкалы. Возьми цвет кривой и читай соответствующую ось. По методичке отжиг и нормализацию добавляют отдельными точками с подписями режимов. Их нагрев 850 °C относится к аустенизации, размещать их как «отпуск 850 °C» было бы ошибкой. В тренажёре каждая кривая имеет отдельную шкалу.</p></details>
+</section>
+<section id="tensile"><h2>Разбор растяжения · 600 °C</h2><p class="intro">Диаграмма из лабораторной показывает силу P и удлинение Δl. Её форма помогает разобраться, что происходит с образцом. Чтобы получить напряжение, силу делят на исходную площадь сечения.</p>
+<div class="panel"><div class="choices" id="tensileTabs" aria-label="Разбор диаграммы"><button data-step="0" aria-pressed="true">Упругая область</button><button data-step="1" aria-pressed="false">Текучесть</button><button data-step="2" aria-pressed="false">Максимум силы</button><button data-step="3" aria-pressed="false">Шейка и разрыв</button></div>
+<canvas class="chart" id="pullChart" role="img" aria-label="Схема диаграммы растяжения с выделенным этапом"></canvas>
+<p id="pullInfo" aria-live="polite"></p><small>Кривая схематически перерисована. Значения 107, 120 и 156 мм сняты с листа. Горизонтальные отметки и вертикальные отметки имеют разные масштабы.</small></div>
+<div class="grid cards2">
+<article class="card"><h3>1. Исходная геометрия</h3><p>d₀ = 5,5 мм, l₀ = 55 мм.</p><div class="formula">S₀ = π·d₀²/4 ≈ 23,76 мм²</div><p>Далее используем 23,75 мм², как в тетради. 1 Н/мм² = 1 МПа.</p></article>
+<article class="card"><h3>2. Временное сопротивление</h3><div class="formula">Pₘₐₓ = 120 × 153 = 18 360 Н<br>σᵥ = Pₘₐₓ/S₀ ≈ 773,05 МПа</div><p>Берём вершину кривой. Сила при самом разрыве уже ниже максимума.</p></article>
+<article class="card"><h3>3. Напряжение по отметке текучести</h3><div class="formula">P = 107 × 153 = 16 371 Н<br>σ = P/S₀ ≈ 689,31 МПа</div><p>Для формального σ₀,₂ откладывают 0,002·55 = 0,11 мм реального удлинения (2,2 мм на записи). Из этой точки проводят параллель к упругому участку и берут силу в пересечении с кривой. Отметка 107 мм на листе — визуальная оценка. Без построения считать её точным σ₀,₂ нельзя.</p></article>
+<article class="card"><h3>4. Относительное удлинение</h3><div class="formula">Δl ≈ 156/20 = 7,8 мм<br>δ ≈ 7,8/55 × 100% ≈ 14,18%</div><p>Это оценка по отрезку на записи. При стандартном измерении δ определяют по конечной расчётной длине после разрыва. Для ψ нужно измерить минимальную площадь в шейке: ψ = (S₀ − Sₖ)/S₀ × 100%.</p></article></div>
+<div class="callout warn"><strong>Как объяснить расхождение.</strong> По этому листу выходит около 689 МПа и 14,2%. В таблице для 600 °C записаны 696 и 709 МПа и δ 14,5%. Для точного сравнения нужны исходные отсчёты и построение σ₀,₂. Значение σ<sub>в</sub> ≈ 773 МПа совпадает с таблицей.</div>
+</section>
+<section id="defense"><h2>Репетиция защиты</h2>
+<div class="panel"><div class="control"><h3>Ответ на вопрос «Что вы делали?»</h3><div class="actions"><button class="button" id="clock">Запустить 60 секунд</button><span class="timer" id="seconds">1:00</span></div></div>
+<p>«В пятой работе изучали, как термообработка влияет на микроструктуру и механические свойства стали 40Х. Сравнили режимы с нагревом до 850 градусов. При отжиге охлаждали с печью, при нормализации — на воздухе, а для закалки по нашей таблице использовали масло. После отжига и нормализации структура феррито-перлитная, после закалки основная составляющая — мартенсит. Дальше сравнили свойства закалённой стали после отпуска. Для 600 градусов разобрали диаграмму растяжения: по максимальной силе получили временное сопротивление примерно 773 мегапаскаля. С ростом температуры отпуска в нашей серии снижались твёрдость и прочность, а относительное удлинение и ударная вязкость росли. Значит, температуру отпуска выбирают по нужному сочетанию прочности и вязкости».</p>
+<div class="callout"><strong>Если перебили на середине.</strong> «Меняли способ охлаждения и температуру отпуска. Смотрели, как из-за этого меняются структура, твёрдость, прочность, пластичность и ударная вязкость».</div></div>
+<div class="panel trainer"><h3>Препод спрашивает</h3><div class="control"><label>Набор вопросов <select id="trainingSet"><option value="all">Все вопросы</option><option value="official">Контрольные из методички</option><option value="personal">По вашей работе</option></select></label><span id="trainingProgress" class="progress"></span></div>
+<p id="trainingQuestion" class="question" tabindex="-1"></p>
+<label for="draft">Ответь вслух или набросай ответ</label><textarea id="draft" placeholder="Например: после быстрого охлаждения…"></textarea>
+<div class="actions"><button id="reveal" class="button primary" aria-expanded="false" aria-controls="trainingAnswer">Показать пример ответа</button><button id="trainNext" class="button">Следующий</button><button id="trainShuffle" class="button">Перемешать</button></div>
+<p class="response" id="trainingAnswer" hidden></p>
+<div id="assessment" class="actions q-actions" hidden><button class="button" id="trainKnow">Знаю</button><button class="button" id="trainRepeat">Нужно повторить</button></div>
+</div></section>
+<section id="questions"><h2>Контрольные вопросы</h2><p class="intro">Все 12 из методички и дополнительные вопросы по диаграмме, единицам и вашим результатам.</p><div class="panel" id="questionList"></div></section>
+<section id="test"><h2>Мини-тест</h2><p class="intro">6 вопросов. После ответа увидишь объяснение и итоговый счёт.</p><div class="panel trainer"><div class="progress" id="quizProgress"></div><form id="quizForm"><div id="quizContent"></div><p id="quizFeedback" class="response" aria-live="polite" hidden></p><button id="quizButton" class="button primary" type="submit">Проверить</button></form></div></section>
+</main>
+<footer class="wrap foot"><details><summary>Источники и обозначения</summary><ul class="source-list">
+<li>Методичка МИСИС «Термическая обработка конструкционной стали», лабораторная № 5, с. 41–48. § 5.2 — теория, § 5.3–5.6 — материалы, ход и отчёт, § 5.8 — контрольные вопросы.</li>
+<li>Конспект из трёх фото: цель и теория, режимы отпуска и кривые, схемы микроструктур стали 40Х и расчёт растяжения. Дополнительно использованы таблица результатов, лист диаграммы 600 °C и общий график свойств.</li>
+<li>Состав 40Х — <a href="https://metal.place/upload/iblock/2b3/gost_4543_2016.pdf#page=12">ГОСТ 4543-2016, табл. 1</a>. Определение условного предела текучести — <a href="https://files.stroyinf.ru/Data/820/82023.pdf#page=26">ГОСТ 1497-2023, § 7.4.2</a>. σᵥ на кнопке соответствует русской записи σ<sub>в</sub>.</li>
+</ul></details></footer>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const fmt = (n, digits = 2) => n.toLocaleString('ru-RU', {maximumFractionDigits: digits});
+const series = [
+  {t:200, values:[566,1530,1720,7,.36], row:['566','1530','1720','7,0','≈0,36']},
+  {t:300, values:[460,1333,1490.5,8,.42], row:['460','1313 / 1353','1481 / 1500','8,5 / 7,5','≈0,42']},
+  {t:400, values:[364,1175.5,1246.5,8.9,.55], row:['364','1178 / 1173','1243 / 1250','9 / 8,8','≈0,55']},
+  {t:500, values:[286,870,1135,10,.9112], row:['286','870','1135','10','0,9112']},
+  {t:600, values:[228,702.5,773,14.5,1.52], row:['228','696 / 709','773 / 773','14,5','1,52']},
+  {t:700, values:[218,630,720,20.5,1.60], row:['218','630','720','20,5','1,60']}
+];
+const metrics = [
+  {label:'HB', unit:'HB', max:600, color:'#9b4d12', desc:'Твёрдость по Бринеллю. Измеряют размер отпечатка после вдавливания шарика. При отпуске выделяются карбиды и уменьшается искажение решётки, поэтому твёрдость падает.'},
+  {label:'σ₀,₂', unit:'МПа', max:1600, color:'#6941a5', desc:'Условный предел текучести — напряжение, соответствующее пластической деформации 0,2%. При повышении температуры отпуска в этой серии он снижается.'},
+  {label:'σᵥ', unit:'МПа', max:1800, color:'#234cd8', desc:'Временное сопротивление — максимальная сила при растяжении, делённая на исходную площадь. В серии 1 ч оно падает с 1720 до 720 МПа.'},
+  {label:'δ', unit:'%', max:24, color:'#096a5a', desc:'Относительное удлинение после разрыва. Чем больше δ, тем сильнее образец успел пластически удлиниться. В вашей серии δ возрастает.'},
+  {label:'KCU', unit:'МДж/м²', max:1.8, color:'#a82951', desc:'Ударная вязкость: работа разрушения при ударном изгибе, делённая на исходную площадь сечения под U-образным надрезом. В серии 1 ч она возрастает.'}
+];
+const questionGroups = {
+ official:[
+  ['Что такое отжиг?', 'Нагрев, выдержка и медленное охлаждение. При полном отжиге нашей доэвтектоидной стали нагревают выше Aс₃, затем охлаждают с печью. Получаются феррит и перлит.'],
+  ['Что такое нормализация и чем она отличается от отжига?', 'После аустенизации и выдержки сталь охлаждают на воздухе. Это быстрее, чем с печью. Перлит более дисперсный, в доэвтектоидной стали меньше избыточного феррита, твёрдость и прочность обычно выше. В нашей таблице 179 HB против 143 HB.'],
+  ['Что такое улучшение?', 'Закалка плюс высокий отпуск. После такой обработки получают сочетание прочности и ударной вязкости. Для 40Х пример — закалка и отпуск 600 °C, со структурой сорбита отпуска.'],
+  ['Как меняется структура закалённой стали с ростом температуры отпуска?', 'Углерод выходит из пересыщенного мартенсита и образует карбиды. По методичке: до примерно 300 °C — мартенсит отпуска, примерно 300–400 °C — троостит, 400–500 °C — троосто-сорбит, выше 500 °C — сорбит отпуска. Границы приблизительны. Около 700 °C возможны рекристаллизация феррита и укрупнение карбидов, в тетради отмечен зернистый перлит.'],
+  ['Что такое отпускная хрупкость I рода?', 'В некоторых сталях после отпуска примерно 250–350 °C ударная вязкость снижается. Связано с перестройкой закалённой структуры, в том числе выделением карбидов и распадом остаточного аустенита. Называется необратимой, потому что изменение скорости охлаждения с этой температуры хрупкость не устраняет.'],
+  ['Что такое отпускная хрупкость II рода и как её устранить?', 'Снижение ударной вязкости некоторых легированных сталей в области примерно 450–600 °C, особенно при медленном охлаждении после высокого отпуска. Связано с обогащением границ бывших аустенитных зёрен примесями. Хрупкость обратимая: повторным нагревом до температуры высокого отпуска с последующим ускоренным охлаждением её можно убрать.'],
+  ['Как выбирается температура нагрева под закалку?', 'Берут справочную Aс₃ и прибавляют 30–50 °C, чтобы у доэвтектоидной стали завершилась аустенизация. В вашем режиме записано 850 °C. Запас ограничивают, чтобы уменьшить риск роста зерна.'],
+  ['Как меняются показатели прочности при повышении температуры отпуска?', 'В вашей серии σ₀,₂ и σᵥ снижаются, как и HB. Углерод выходит из мартенсита, карбиды укрупняются, уменьшаются искажения решётки и перестраивается дислокационная структура.'],
+  ['Как меняется пластичность при повышении температуры отпуска?', 'В вашей серии относительное удлинение растёт с 7,0 до 20,5%. По общему тренду увеличивается и относительное сужение, но ваши значения ψ в приложенной таблице отсутствуют. Ударная вязкость также растёт в серии 1 ч, за пределами этой серии возможны провалы.'],
+  ['Как легирование влияет на отпуск?', 'Легирующие элементы часто тормозят перераспределение углерода, замедляют распад мартенсита и сдвигают стадии отпуска к более высоким температурам. Карбидообразующие элементы, в том числе хром, могут участвовать в образовании карбидов. Легирование также влияет на остаточный аустенит и отпускную хрупкость.'],
+  ['Чем определяется прочность мартенсита после закалки?', 'Пересыщением углеродом, искажением кристаллической решётки и развитой субструктурой с высокой плотностью дефектов. Из-за этих препятствий дислокациям труднее двигаться.'],
+  ['От чего зависит время выдержки при термообработке?', 'От сечения и формы образца, температуры и условий нагрева, марки стали и нужного превращения. По методичке время нагрева под аустенизацию ориентировочно 1 мин на миллиметр, выдержка — ⅕ времени нагрева. Для отпуска методичка даёт около 45 мин выдержки, в вашей основной серии записан 1 ч.']
+ ],
+ personal:[
+  ['Почему у вас масло, если в методичке вода?', 'В методичке дан типовой режим. В нашей таблице для стали 40Х указаны нагрев 850 °C и охлаждение в масле. Масло обычно охлаждает мягче воды, что снижает риск закалочных напряжений и трещин.'],
+  ['Почему после нормализации в вашей таблице 179 HB, а после отжига 143 HB?', 'После охлаждения на воздухе феррито-перлитная структура более дисперсная. При охлаждении в печи превращение идёт при более высоких температурах, структура грубее и материал мягче.'],
+  ['Где на диаграмме брать силу для σᵥ?', 'На вершине. На нашей записи 120 мм × 153 Н/мм = 18 360 Н. Делим на S₀ ≈ 23,75 мм², получаем около 773 МПа.'],
+  ['Как находят условный предел текучести σ₀,₂?', 'Проводят прямую параллельно упругому участку со смещением на 0,2% расчётной длины. Для 55 мм это 0,11 мм фактического удлинения или 2,2 мм на записи. Силу в точке пересечения делят на S₀.'],
+  ['Почему кривая растяжения после вершины идёт вниз?', 'Начинается локальное сужение образца — шейка. Она уменьшает рабочую площадь, поэтому общая сила падает до разрыва.'],
+  ['Чем отличаются δ и ψ?', 'δ — насколько удлинилась расчётная часть относительно первоначальной длины. ψ — насколько уменьшилось самое узкое сечение по сравнению с исходной площадью. Оба показателя дают в процентах.'],
+  ['Что показал режим 500 °C, 10 ч?', 'Ударная вязкость упала с 0,9112 до 0,5364 МДж/м² по сравнению с 1 ч. Это согласуется с отпускной хрупкостью второго рода. Для уверенного вывода ещё нужны данные об охлаждении и повторные измерения.'],
+  ['Что выбрать — отпуск 200 или 600 °C?', 'При 200 °C у нас 566 HB и 7% удлинения. При 600 °C — 228 HB и 14,5%, а KCU возрастает примерно с 0,36 до 1,52 МДж/м². Выбор зависит от того, важнее ли твёрдость или сопротивление удару при достаточной прочности.'],
+  ['При 600 °C что видно в микроструктуре?', 'Сорбит отпуска: мелкие округлые карбиды в ферритной матрице. Углерод вышел из мартенсита, карбиды успели вырасти, а внутренние напряжения уменьшились.'],
+  ['Что означают 40 и Х?', 'Около 0,40% углерода и легирование хромом. Хром повышает прокаливаемость, то есть способность получить закалённую структуру на глубину.']
+ ]
+};
+const modes = {
+ anneal: [
+  ['Нагрев · 850 °C', 'Феррит и перлит превращаются в аустенит. Нагрев выше Aс₃ нужен, чтобы превращение успело завершиться.', 'austenite'],
+  ['Выдержка', 'Образец прогревается по сечению. Стабилизируется аустенитное состояние.', 'austenite'],
+  ['Медленно с печью', 'Углерод успевает перераспределиться. Получаются светлый феррит и колонии пластинчатого перлита. В таблице — 143 HB.', 'coarse']
+ ],
+ normal: [
+  ['Нагрев · 850 °C', 'Сталь нагревают до аустенитной области, как при полном отжиге.', 'austenite'],
+  ['Выдержка', 'Нужна для прогрева и завершения превращения по сечению.', 'austenite'],
+  ['На воздухе', 'При более быстром охлаждении перлит тоньше, а доля избыточного феррита меньше. В таблице — 179 HB.', 'fine']
+ ],
+ quench: [
+  ['Нагрев · 850 °C', 'Исходная структура переходит в аустенит. Углерод растворяется в γ-железе.', 'austenite'],
+  ['Выдержка', 'Образец прогревается, аустенизация продолжается по всему сечению.', 'austenite'],
+  ['Быстро в масле', 'Аустенит превращается преимущественно в мартенсит. Возможно некоторое количество остаточного аустенита. В таблице — 600 HB, KCU 0,281 МДж/м².', 'martensite']
+ ],
+ temper: [
+  ['Исходное состояние', 'Сначала нужна закалённая сталь. Её основная составляющая — мартенсит.', 'martensite'],
+  ['Повторный нагрев ниже Aс₁', 'При отпуске углерод выходит из мартенсита и выделяется в виде карбидов. В тетради основная серия — выдержка 1 ч.', 'early'],
+  ['После отпуска · пример 600 °C', 'Мелкие округлые карбиды в ферритной матрице образуют сорбит отпуска. Твёрдость в таблице 228 HB. Пластичность и ударная вязкость выше, чем при 200 °C.', 'tempered']
+ ]
+};
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+function workingCanvas(canvas) {
+  const {width:w, height:h} = canvas.getBoundingClientRect();
+  const scale = Math.min(devicePixelRatio || 1, 2);
+  const width = Math.round(w * scale), height = Math.round(h * scale);
+  if (canvas.width !== width || canvas.height !== height) {
+    canvas.width = width;
+    canvas.height = height;
+  }
+  const c = canvas.getContext('2d');
+  c.setTransform(scale, 0, 0, scale, 0, 0);
+  return {c,w,h};
+}
+function randomSeed(seed) {
+  return () => {
+    seed = (Math.imul(seed,1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+}
+function microStructure(canvas, type, time = 0) {
+  const {c,w,h} = workingCanvas(canvas);
+  const rng = randomSeed(404);
+  const base = c.createLinearGradient(0,0,w,h);
+  base.addColorStop(0,'#2b4980'); base.addColorStop(1,'#101d35');
+  c.fillStyle = base; c.fillRect(0,0,w,h);
+  if (['austenite','coarse','fine'].includes(type)) {
+    const cols = type === 'fine' ? 8 : 5, rows = type === 'fine' ? 6 : 4;
+    const points = Array.from({length:rows + 1}, (_, r) => Array.from({length:cols + 1}, (_, i) =>
+      [w * i / cols + (i && i < cols ? (rng()-.5)*w/cols*.68 : 0), h * r / rows + (r && r < rows ? (rng()-.5)*h/rows*.68 : 0)]));
+    for (let r=0; r<rows; r++) for (let i=0; i<cols; i++) {
+      const corners = [points[r][i], points[r][i+1], points[r+1][i+1], points[r+1][i]];
+      const pearlite = type !== 'austenite' && rng() < (type === 'fine' ? .64 : .43);
+      c.beginPath(); corners.forEach(([x,y]) => c.lineTo(x,y)); c.closePath();
+      c.fillStyle = pearlite ? '#3d5197' : type === 'austenite' ? ['#31558c','#4169a7','#4c77af'][Math.floor(rng()*3)] : ['#658bb2','#789fc4','#9db5d4'][Math.floor(rng()*3)];
+      c.fill();
+      if (pearlite) {
+        c.save(); c.clip();
+        c.beginPath(); c.lineWidth = 1.4; c.strokeStyle = '#b7c9f8';
+        for(let x=-h; x<w+h; x += type === 'fine' ? 3.6 : 7) {c.moveTo(x,0); c.lineTo(x-h*.84,h);}
+        c.stroke(); c.restore();
+      }
+      c.strokeStyle='#162742'; c.lineWidth=1.6; c.stroke();
+    }
+  } else {
+    for(let i=0;i<34;i++){
+      const x=rng()*w, y=rng()*h, angle=rng()*Math.PI, len=20+rng()*w*.23;
+      c.save(); c.translate(x,y); c.rotate(angle);
+      c.strokeStyle=['#a7c7f5','#627fe2','#4d789d','#c2d5ee'][i%4];
+      c.globalAlpha=type==='tempered'?.14:type==='early'?.45:.74;
+      for(let j=0;j<7;j++){
+        c.lineWidth=j%3===0?2.3:1;
+        c.beginPath(); c.moveTo(-len*.48+j*1.1,j*4); c.lineTo(len*.52-j*2.7,j*3.35); c.stroke();
+      }
+      c.restore();
+    }
+    const count=type==='tempered'?80:type==='early'?54:37;
+    for(let i=0;i<count;i++){
+      const x=rng()*w,y=rng()*h;
+      const opacity=type==='martensite'?.19+.4*(.5+.5*Math.sin(time/1400+i*.52)):.84;
+      c.globalAlpha=opacity; c.fillStyle=i%4===0?'#ffe1a9':'#ffb96f';
+      c.beginPath(); c.arc(x+(type==='martensite'?Math.sin(time/1250+i)*3:0),y,type==='tempered'?1.5+rng()*2:1+rng()*1.6,0,Math.PI*2); c.fill();
+    }
+    c.globalAlpha=1;
+  }
+  const grid = 24;
+  c.beginPath();
+  for(let x=0;x<w;x+=grid){c.moveTo(x,0);c.lineTo(x,h);}
+  for(let y=0;y<h;y+=grid){c.moveTo(0,y);c.lineTo(w,y);}
+  c.strokeStyle='#c0d2ff1b';c.lineWidth=1;c.stroke();
+  c.strokeStyle='#d9e8ff';c.lineWidth=1.5;
+  for (const [x,y,dx,dy] of [[13,13,1,1],[w-13,13,-1,1],[13,h-13,1,-1],[w-13,h-13,-1,-1]]) {
+    c.beginPath();c.moveTo(x+dx*13,y);c.lineTo(x,y);c.lineTo(x,y+dy*13);c.stroke();
+  }
+}
+let heroVisible=true, lastHeroFrame=-100;
+new IntersectionObserver(([entry])=>{heroVisible=entry.isIntersecting;}).observe(byId('heroMicro'));
+function heroFrame(time) {
+  if(heroVisible && time-lastHeroFrame>=42){
+    microStructure(byId('heroMicro'),'martensite',time);lastHeroFrame=time;
+  }
+  if (!reduced.matches) requestAnimationFrame(heroFrame);
+}
+let currentMode='quench', currentStage=2, modeTimer;
+function drawCycle(){
+  const {c,w,h}=workingCanvas(byId('cycle'));
+  const left=29,base=h-23,top=18,right=w-12,range=right-left;
+  const peak=currentMode==='temper'?top+24:top;
+  const cool={anneal:.92,normal:.70,quench:.49,temper:.76}[currentMode];
+  const points=[[left,base],[left+range*.22,peak],[left+range*.39,peak],[left+range*cool,base]];
+  c.clearRect(0,0,w,h);
+  c.font='11px system-ui';c.fillStyle='#4e5e76';c.strokeStyle='#a5b2c8';c.lineWidth=1;
+  c.beginPath();c.moveTo(left,top);c.lineTo(left,base);c.lineTo(right,base);c.stroke();
+  c.fillText('T',12,top);c.textAlign='right';c.fillText('время',right,base+17);
+  for(let i=0;i<3;i++){
+    c.strokeStyle=i===currentStage?'#234cd8':'#8ba0c7';
+    c.lineWidth=i===currentStage?3.5:2;
+    c.beginPath();c.moveTo(...points[i]);c.lineTo(...points[i+1]);c.stroke();
+  }
+  c.textAlign='left';c.fillStyle='#234cd8';
+  const label=currentMode==='temper'?'600 °C':'850 °C';
+  c.fillText(label,points[2][0]+6,peak-4);
+  byId('cycle').setAttribute('aria-label','Условная диаграмма температуры. Выделен этап '+(currentStage+1)+' из 3.');
+}
+function drawStage() {
+  const [title, description, type]=modes[currentMode][currentStage];
+  byId('modePhase').textContent='Этап '+(currentStage+1)+' из 3';
+  byId('modeTitle').textContent=title;
+  byId('modeText').textContent=description;
+  byId('micro').setAttribute('aria-label','Схема микроструктуры. '+title);
+  microStructure(byId('micro'),type);
+  drawCycle();
+  if (!reduced.matches && byId('micro').animate) {
+    byId('micro').animate([{opacity:.55},{opacity:1}],{duration:420});
+  }
+}
+function stopModes() {
+  clearInterval(modeTimer);
+  modeTimer=undefined;
+  byId('modePlay').textContent='▶ Проиграть режим';
+}
+function pressed(container, chosen) {
+  for (const button of container.querySelectorAll('button')) button.setAttribute('aria-pressed',String(button===chosen));
+}
+byId('modes').addEventListener('click', event => {
+  const button=event.target.closest('button');
+  if(!button)return;
+  stopModes(); currentMode=button.dataset.mode; currentStage=2; pressed(byId('modes'),button); drawStage();
+});
+byId('modeNext').addEventListener('click',()=>{stopModes();currentStage=(currentStage+1)%3;drawStage();});
+byId('modePlay').addEventListener('click',()=>{
+  if(modeTimer){stopModes();return;}
+  currentStage=0;drawStage();
+  byId('modePlay').textContent='Ⅱ Пауза';
+  modeTimer=setInterval(()=>{
+    currentStage++;
+    drawStage();
+    if(currentStage===2) stopModes();
+  },1800);
+});
+function drawTable() {
+  const rows=[
+    ['Отжиг · 850 °C, с печью','143','295','598,6','22 / 19,5','см. фото'],
+    ['Нормализация · 850 °C, воздух','179','340','635','17,0','см. фото'],
+    ['Закалка · 850 °C, масло','600','—','—','—','0,281'],
+    ...series.map(point=>['Отпуск · '+point.t+' °C, 1 ч',...point.row]),
+    ['Отпуск · 500 °C, 10 ч','—','—','—','—','0,5364']
+  ];
+  rows.forEach((values,index)=>{
+    const row=byId('labRows').insertRow();
+    if(index>=3 && index<9) row.dataset.temp=String(series[index-3].t);
+    for(const value of values) row.insertCell().textContent=value;
+  });
+}
+let metricIndex=0, selectedTemp=600;
+function drawProperties() {
+  const {c,w,h}=workingCanvas(byId('properties'));
+  const m=metrics[metricIndex], left=48, right=w-24, top=30, bottom=h-39;
+  const x=t=>left+(t-200)/500*(right-left);
+  const y=v=>bottom-v/m.max*(bottom-top);
+  c.clearRect(0,0,w,h);c.font='12px system-ui';c.fillStyle='#4e5e76';c.textAlign='left';
+  c.fillText(m.label+(m.unit===m.label?'':' · '+m.unit),left,17);
+  for(let i=0;i<=4;i++){
+    const v=i*m.max/4, yy=y(v);
+    c.strokeStyle='#dde5f1';c.beginPath();c.moveTo(left,yy);c.lineTo(right,yy);c.stroke();
+    c.textAlign='right';c.fillText(fmt(v),left-7,yy+4);
+  }
+  c.strokeStyle='#91a5d6';c.setLineDash([4,4]);c.beginPath();c.moveTo(x(selectedTemp),top);c.lineTo(x(selectedTemp),bottom);c.stroke();c.setLineDash([]);
+  c.strokeStyle=m.color;c.lineWidth=2.7;c.beginPath();
+  series.forEach(point=>c.lineTo(x(point.t),y(point.values[metricIndex])));c.stroke();
+  for(const point of series){
+    c.fillStyle=m.color;c.beginPath();c.arc(x(point.t),y(point.values[metricIndex]),point.t===selectedTemp?6.5:3.9,0,Math.PI*2);c.fill();
+    c.fillStyle='#4e5e76';c.textAlign='center';c.fillText(point.t+'°',x(point.t),bottom+22);
+  }
+  if(metricIndex===4){
+    const px=x(500),py=y(.5364);
+    c.fillStyle='#fff';c.strokeStyle=m.color;
+    c.beginPath();c.moveTo(px,py-6);c.lineTo(px+6,py);c.lineTo(px,py+6);c.lineTo(px-6,py);c.closePath();c.fill();c.stroke();
+    c.fillStyle=m.color;c.textAlign='right';c.fillText('500 °C · 10 ч',px-10,py+4);
+  }
+  c.lineWidth=1;
+}
+const structures=[
+  'Мартенсит отпуска · начинают выделяться очень мелкие карбиды.',
+  'Переход к трооститу отпуска · выделение карбидов становится заметнее.',
+  'Троостит отпуска · игольчатые очертания постепенно сглаживаются.',
+  'Троосто-сорбит · карбиды укрупняются, граница с сорбитом условна.',
+  'Сорбит отпуска · мелкие округлые карбиды в ферритной матрице.',
+  'При таком отпуске возможно укрупнение карбидов и рекристаллизация феррита. В тетради подписано «зернистый перлит».'
+];
+function updateProperties(){
+  byId('tempOut').textContent=selectedTemp+' °C';
+  const point=series.find(item=>item.t===selectedTemp);
+  byId('point').replaceChildren(...metrics.map((metric,index)=>{
+    const tile=document.createElement('div'), label=document.createElement('small'), value=document.createElement('strong');
+    label.textContent=metric.label+(metric.label===metric.unit?'':' · '+metric.unit);
+    value.textContent=(index===4 && point.t<=400?'≈':'')+fmt(point.values[index],4);
+    tile.append(label,value);return tile;
+  }));
+  byId('metricText').textContent=metrics[metricIndex].desc;
+  byId('tempStructure').textContent=structures[series.indexOf(point)];
+  byId('dataNote').textContent=metricIndex===4?'Ромб — 0,5364 МДж/м² после 10 ч при 500 °C.':'Точки — основная серия. Если в таблице две записи, на графике использовано их среднее.';
+  for(const row of byId('labRows').rows) row.classList.toggle('selected',Number(row.dataset.temp)===selectedTemp);
+  drawProperties();
+}
+byId('metrics').addEventListener('click',event=>{
+  const button=event.target.closest('button');if(!button)return;
+  metricIndex=Number(button.dataset.metric);pressed(byId('metrics'),button);updateProperties();
+});
+byId('temperature').addEventListener('input',event=>{selectedTemp=Number(event.target.value);updateProperties();});
+byId('properties').addEventListener('click',event=>{
+  const width=event.currentTarget.getBoundingClientRect().width;
+  const position=Math.max(0,Math.min(1,(event.offsetX-48)/(width-72)));
+  selectedTemp=200+100*Math.round(position*5);
+  byId('temperature').value=selectedTemp;updateProperties();
+});
+const pullStages=[
+  'Сначала деформация в основном упругая. При снятии нагрузки образец почти полностью возвращается к прежней длине. Начальный наклон на схеме не используем для расчёта модуля упругости.',
+  'Отметка 107 мм на листе соответствует силе около 16,37 кН. При построении σ₀,₂ нужна прямая со смещением на 0,2% расчётной длины.',
+  '120 мм по вертикали — 18,36 кН. Здесь берём силу для σᵥ: примерно 773 МПа.',
+  'При образовании шейки сила падает. По горизонтальному отрезку 156 мм получаем примерно 7,8 мм удлинения на образце и оценку δ ≈ 14,2%.'
+];
+let pullStage=0;
+function drawPull(){
+  const {c,w,h}=workingCanvas(byId('pullChart'));
+  c.clearRect(0,0,w,h);
+  const left=34,right=w-23,top=24,bottom=h-27;
+  const xx=f=>left+(right-left)*f,yy=f=>bottom-(bottom-top)*f;
+  c.lineWidth=1;c.strokeStyle='#d9e2f0';
+  for(let i=0;i<=5;i++){
+    c.beginPath();c.moveTo(left,yy(i/5));c.lineTo(right,yy(i/5));c.stroke();
+    c.beginPath();c.moveTo(xx(i/5),bottom);c.lineTo(xx(i/5),top);c.stroke();
+  }
+  c.strokeStyle='#607294';c.beginPath();c.moveTo(left,top);c.lineTo(left,bottom);c.lineTo(right,bottom);c.stroke();
+  c.fillStyle='#1f2c46';c.font='13px system-ui';c.textAlign='left';c.fillText('P',16,top);
+  c.textAlign='right';c.fillText('Δl',right,bottom+20);
+  const curve=[[.04,0],[.25,.72],[.70,.81],[.96,.14]];
+  const [x,y]=curve[pullStage];
+  c.beginPath();c.moveTo(xx(.04),yy(0));c.lineTo(xx(.25),yy(.72));
+  c.bezierCurveTo(xx(.35),yy(.73),xx(.52),yy(.86),xx(.70),yy(.81));
+  c.bezierCurveTo(xx(.82),yy(.80),xx(.94),yy(.60),xx(.96),yy(.14));
+  c.lineWidth=3.5;c.strokeStyle='#234cd8';c.stroke();
+  c.lineWidth=1.5;c.strokeStyle='#af591c';c.setLineDash([4,4]);
+  c.beginPath();
+  if(pullStage===1||pullStage===2){c.moveTo(left,yy(y));c.lineTo(xx(x),yy(y));c.lineTo(xx(x),bottom);}
+  if(pullStage===3){c.moveTo(xx(.04),bottom-8);c.lineTo(xx(x),bottom-8);c.lineTo(xx(x),yy(y));}
+  c.stroke();c.setLineDash([]);
+  c.fillStyle='#b35517';c.beginPath();c.arc(xx(x),yy(y),6,0,Math.PI*2);c.fill();
+  c.textAlign=pullStage===3?'right':'left';
+  c.fillText(['Упругий участок','107 мм по P','120 мм по P','156 мм по Δl'][pullStage],pullStage===3?xx(x)-8:xx(x)+10,pullStage===0?yy(.18):yy(y)-12);
+}
+byId('tensileTabs').addEventListener('click',event=>{
+  const button=event.target.closest('button');if(!button)return;
+  pullStage=Number(button.dataset.step);pressed(byId('tensileTabs'),button);
+  byId('pullInfo').textContent=pullStages[pullStage];drawPull();
+});
+const allQuestions=Object.values(questionGroups).flat();
+for(const [index,[question,answer]] of allQuestions.entries()){
+  const details=document.createElement('details'), summary=document.createElement('summary'), body=document.createElement('p');
+  summary.textContent=(index+1)+'. '+question;
+  body.textContent=answer;details.append(summary,body);byId('questionList').append(details);
+}
+let trained=new Set();
+try {trained=new Set(JSON.parse(localStorage.getItem('misis-lab5-known') || '[]'));} catch {}
+let order=allQuestions.slice(), currentQuestion=0;
+function refreshTraining(){
+  const [question,answer]=order[currentQuestion];
+  const known=order.filter(([item])=>trained.has(item)).length;
+  byId('trainingProgress').textContent=(currentQuestion+1)+' / '+order.length+' · знаю '+known;
+  byId('trainingQuestion').textContent=question;
+  byId('trainingAnswer').textContent=answer;
+  byId('trainingAnswer').hidden=true;byId('assessment').hidden=true;
+  byId('reveal').textContent='Показать пример ответа';
+  byId('reveal').setAttribute('aria-expanded','false');
+  byId('draft').value='';
+}
+function nextTraining(){
+  currentQuestion=(currentQuestion+1)%order.length;
+  refreshTraining();byId('trainingQuestion').focus();
+}
+byId('reveal').addEventListener('click',()=>{
+  const visible=byId('trainingAnswer').hidden;
+  byId('trainingAnswer').hidden=!visible;byId('assessment').hidden=!visible;
+  byId('reveal').textContent=visible?'Скрыть ответ':'Показать пример ответа';
+  byId('reveal').setAttribute('aria-expanded',String(visible));
+});
+byId('trainNext').addEventListener('click',nextTraining);
+byId('trainingSet').addEventListener('change',event=>{
+  order=(questionGroups[event.target.value] || allQuestions).slice();currentQuestion=0;refreshTraining();
+});
+byId('trainShuffle').addEventListener('click',()=>{
+  for(let i=order.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [order[i],order[j]]=[order[j],order[i]];
+  }
+  currentQuestion=0;refreshTraining();byId('trainingQuestion').focus();
+});
+function markTraining(know){
+  const [question]=order[currentQuestion];
+  if(know) trained.add(question); else trained.delete(question);
+  try {localStorage.setItem('misis-lab5-known',JSON.stringify([...trained]));} catch {}
+  nextTraining();
+}
+byId('trainKnow').addEventListener('click',()=>markTraining(true));
+byId('trainRepeat').addEventListener('click',()=>markTraining(false));
+let clockTimer;
+byId('clock').addEventListener('click',()=>{
+  clearInterval(clockTimer);
+  const end=Date.now()+60000;
+  byId('seconds').textContent='1:00';
+  byId('clock').textContent='Начать заново';
+  clockTimer=setInterval(()=>{
+    const remaining=Math.max(0,Math.ceil((end-Date.now())/1000));
+    byId('seconds').textContent=Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,'0');
+    if(!remaining) clearInterval(clockTimer);
+  },200);
+});
+const quiz=[
+  ['В какой среде охлаждали при нормализации?',['С печью','На воздухе','В масле'],1,'При нормализации охлаждают на воздухе. В вашей таблице масло относится к закалке.'],
+  ['Какая структура даёт высокую твёрдость сразу после закалки?',['Мартенсит','Феррит','Сорбит отпуска'],0,'Она связана с пересыщением мартенсита углеродом и его развитой субструктурой.'],
+  ['Как получить напряжение по пику силы 18 360 Н?',['Разделить силу на длину 55 мм','Умножить силу на 23,75 мм²','Разделить силу на 23,75 мм²'],2,'Пик силы делим на исходную площадь. Получаем около 773 МПа.'],
+  ['Чему равно смещение для построения σ₀,₂ на исходной записи?',['0,11 мм','2,2 мм','11 мм'],1,'В образце смещение 0,11 мм. При увеличении записи 20:1 это 2,2 мм.'],
+  ['Что в серии 1 ч росло при повышении температуры отпуска?',['HB и σᵥ','δ и KCU','σ₀,₂ и HB'],1,'Удлинение и ударная вязкость росли, твёрдость и прочность снижались.'],
+  ['Что называется улучшением?',['Закалка и высокий отпуск','Нормализация и отжиг','Два низких отпуска'],0,'Высокий отпуск после закалки даёт сорбит отпуска и сочетание прочности с вязкостью.']
+];
+let quizIndex=0, quizScore=0, quizChecked=false;
+function renderQuiz(){
+  const question=quiz[quizIndex], content=byId('quizContent'), button=byId('quizButton');
+  byId('quizFeedback').hidden=true;content.replaceChildren();
+  if(!question){
+    byId('quizProgress').textContent='Тест завершён';
+    const result=document.createElement('h3');
+    result.textContent='Результат · '+quizScore+' из '+quiz.length;content.append(result);
+    button.textContent='Пройти ещё раз';return;
+  }
+  byId('quizProgress').textContent='Вопрос '+(quizIndex+1)+' из '+quiz.length;
+  const title=document.createElement('h3');title.textContent=question[0];content.append(title);
+  question[1].forEach((choice,index)=>{
+    const label=document.createElement('label'),input=document.createElement('input');
+    label.className='test-option';input.type='radio';input.name='option';input.value=String(index);input.required=true;
+    label.append(input,choice);content.append(label);
+  });
+  button.textContent='Проверить';
+}
+byId('quizForm').addEventListener('submit',event=>{
+  event.preventDefault();
+  if(quizIndex===quiz.length){quizIndex=0;quizScore=0;quizChecked=false;renderQuiz();return;}
+  if(quizChecked){quizIndex++;quizChecked=false;renderQuiz();return;}
+  const options=byId('quizContent').querySelectorAll('input');
+  const chosen=byId('quizContent').querySelector('input:checked');
+  const question=quiz[quizIndex], correct=Number(chosen.value)===question[2];
+  if(correct) quizScore++;
+  for(const option of options){option.disabled=true;option.required=false;}
+  byId('quizFeedback').textContent=(correct?'Верно. ':'Ответ: '+question[1][question[2]]+'. ')+question[3];
+  byId('quizFeedback').hidden=false;
+  byId('quizButton').textContent=quizIndex===quiz.length-1?'Показать результат':'Следующий вопрос';
+  quizChecked=true;
+});
+drawTable();updateProperties();drawStage();drawPull();refreshTraining();renderQuiz();
+byId('pullInfo').textContent=pullStages[0];
+heroFrame(0);
+let resizeFrame;
+addEventListener('resize',()=>{
+  cancelAnimationFrame(resizeFrame);
+  resizeFrame=requestAnimationFrame(()=>{
+    drawProperties();drawPull();drawCycle();microStructure(byId('micro'),modes[currentMode][currentStage][2]);
+    if(reduced.matches) microStructure(byId('heroMicro'),'martensite');
+  });
+});
+</script>
+</body>
+</html>
