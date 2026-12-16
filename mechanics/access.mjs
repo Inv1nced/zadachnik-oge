@@ -90,7 +90,7 @@ async function enter(saved){
    };
    const timer=setTimeout(()=>{if(initial===view.firstElementChild)retry()},compact?45000:15000);
    try{
-    const app=await (compact?import('../bank/ege/compact.mjs'):import('../bank/ege/app.mjs?v=unified-1'));
+    const app=await (compact?import('../bank/ege/compact.mjs?v=thermal1'):import('../bank/ege/app.mjs?v=thermal1'));
     await app.start(bank,subjects);
    }catch{retry()}finally{clearTimeout(timer)}
   }

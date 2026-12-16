@@ -19,7 +19,15 @@ async function installTestBank(page) {
   const lesson={id:'test-motion',number:1,title:'Движение',overview:'Тест',topics:[{id:'linear',title:'Прямолинейное движение'}]};
   const tree=[{id:'mechanics',title:'Механика',modules:[{id:'kinematics',title:'Кинематика',lessons:[lesson]}]}];
   const bank={packs:{},cards:Object.fromEntries(mechanics.map(t=>[t.id,{id:t.id,html:'<p>'+t.prompt+'</p>'}])),curriculum:{version:1,year:2027,tree,tasks:{},tags:{},formats:{},mechanics}};
-  for(const [name,value] of [['subjects.bin',subjects],['bank.bin',bank]]){
+  const id='ege-shkolkovo-8000000';
+  const topic={id:'mkt',title:'Основы МКТ'};
+  const thermalLesson={id:'thermal-test',block:'thermodynamics',title:'Газ',topics:[topic],number:'2.1',program:true};
+  const section='thermodynamics';
+  const sample={...mechanics[0],id,block:section,topic:topic.id,lesson:thermalLesson.id,sourceId:'8000000',line:7,
+    localMechanics:true,group:'Газ',firstStep:'Определи температуру.',prompt:'Переведи 2 К в кельвины.',cardPath:'test.json'};
+  const thermal={tasks:[sample],lessons:[thermalLesson],cards:{[id]:{id,html:'<p>'+sample.prompt+'</p>'}},packs:{},
+    modules:[{section,id:'ideal-gas',title:'Газ',blocks:[{...topic,section,module:'ideal-gas',lesson:thermalLesson.id,tasks:[id]}]}]};
+  for(const [name,value] of [['subjects.bin',subjects],['bank.bin',bank],['thermal.bin',thermal]]){
     const iv=randomBytes(12),cipher=createCipheriv('aes-256-gcm',key,iv);
     cipher.setAAD(Buffer.from(name));
     const body=Buffer.concat([iv,cipher.update(gzipSync(JSON.stringify(value))),cipher.final(),cipher.getAuthTag()]);
@@ -57,6 +65,11 @@ async function checkEgeBank(browser,baseURL) {
         await page.goto('ege-bank.html?block='+block);
         await page.locator('[data-topic-toggle]').first().click();
         await page.locator('[data-task-card]').first().waitFor();
+        if(block==='thermodynamics'){
+          await page.locator('[data-collapse-topic]').press('Enter');
+          assert.equal(await page.locator('[data-task-card]').count(),0);
+          assert.equal(await page.locator('[data-topic-toggle]:focus').count(),1);
+        }
       }
       await page.click('#signout');
       await page.locator('#unlock button:enabled').waitFor();

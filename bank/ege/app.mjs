@@ -128,7 +128,7 @@ function routeURL(overrides = {}, hash = '') {
 }
 
 function matchesQuery(task, query) {
-  return [task.sourceId, task.id, task.prompt, ...taskTopics(task).map(topic => catalog.labels.get(topic)), ...task.kes ?? []]
+  return [task.sourceId, ...(task.alternateIds ?? []), task.id, task.prompt, ...taskTopics(task).map(topic => catalog.labels.get(topic)), ...task.kes ?? []]
     .some(value => String(value ?? '').toLocaleLowerCase('ru-RU').includes(query.toLocaleLowerCase('ru-RU')));
 }
 
@@ -250,7 +250,7 @@ function showPractice() {
     ${sections(section)}
     ${moduleTiles(modules, current, selected)}
     ${search('practice')}
-    <div class="ege-practice-blocks">${section.id==="mechanics" ?
+    <div class="ege-practice-blocks">${['mechanics','thermodynamics'].includes(section.id) ?
       programBlocks(items, selected, selectedPage) : items.map(block => practiceBlock(block, selected, selectedPage)).join('')}</div>
     ${items.length ? '' : '<p>В этой подборке пока нет задач для практики.</p>'}`;
   if (selectedPage) mountCards(practiceTasksFor(selected));
@@ -288,8 +288,8 @@ function levelFilter() {
   const level = `<label${practiceCatalog.program ? ' title="Учебная сложность Invariant"' : ''}>Сложность <select name="ege-level"><option value="">Все уровни</option>
     ${options(practiceCatalog.program ? programLevels : levels, state.level)}</select></label>`;
   if (!mountedSnapshot) return `<div class="ege-reference-controls">${level}</div>`;
-  const mechanics = state.block === 'mechanics' && practiceCatalog.tasks.some(task => task.localMechanics);
-  const available = new Set(practiceCatalog.tasks.filter(task => !mechanics || task.localMechanics).map(task => task.answerType));
+  const mechanics = ['mechanics','thermodynamics'].includes(state.block);
+  const available = new Set(practiceCatalog.tasks.filter(task => !mechanics || task.block === state.block).map(task => task.answerType));
   const formats = Object.fromEntries(Object.entries(answerTypes).filter(([type]) => available.has(type)));
   const subformats = mechanics ? null : practiceCatalog.formats;
   return `<div class="ege-reference-controls">
@@ -340,6 +340,9 @@ function mechanicsFeed(block, groups) {
     </section>`;
   }).join('');
   return `<div class="ege-practice-body pair-view" data-recommended="${Boolean(state.priority)}">
+    <div class="topic-return">
+      <button type="button" data-collapse-topic aria-controls="panel-${escapeHTML(block.id)}">Свернуть блок <span aria-hidden="true">↑</span></button>
+    </div>
     <div class="lesson-tools">
       <button type="button" data-priority aria-pressed="${Boolean(state.priority)}">★ Желательно решить · ${count} из ${number}</button>
       ${levelFilter()}
@@ -370,6 +373,15 @@ function assignFromCard(id, container) {
 
 
 function practiceBody(block, selection) {
+  if (block.section === 'thermodynamics' && block.tasks[0]?.localMechanics) {
+    const groups = new Map();
+    for (const task of block.tasks) {
+      const title = task.group || 'Связь с механикой';
+      if (!groups.has(title)) groups.set(title, []);
+      groups.get(title).push(task);
+    }
+    return mechanicsFeed(block, Array.from(groups, ([title, items]) => ({title, items})));
+  }
   const pairs = block.tasks[0]?.localMechanics ? lessonPairs(block.id) : [];
   if (pairs.length) return mechanicsFeed(block,pairs);
   const lessons = practiceCatalog.byTopic.get(block.id) ?? [];
@@ -543,7 +555,7 @@ function showSearch() {
   const selectedModule = practiceCatalog.practiceModules.find(module => module.id === state.module);
   const withinModule = selectedModule ? new Set(selectedModule.blocks.flatMap(block => block.tasks.map(task => task.id))) : null;
   const tasks = filtered(practiceCatalog.tasks.filter(task =>
-    (!state.block || task.block === state.block || (state.topic && taskTopics(task).includes(state.topic))) &&
+    (!state.block || task.block === state.block || (state.block === "thermodynamics" && task.extraTopics?.some(id => practiceCatalog.lessons.get(practiceCatalog.byTopic.get(id)?.[0])?.block === state.block)) || (state.topic && taskTopics(task).includes(state.topic))) &&
     (!state.lesson || taskLessons(task, practiceCatalog).includes(state.lesson)) &&
     (!state.topic || taskTopics(task).includes(state.topic)) &&
     (!withinModule || withinModule.has(task.id))));
@@ -669,7 +681,7 @@ function canCheck(task) {
 function formMarkup(task) {
   if (!canCheck(task)) return '';
   const unit = task.unit ? ', ' + task.unit : '';
-  const format = task.sourceId === '139558' ? 'Три числа через запятую' : task.key?.rule === 'tuple' ? 'Числа через ;' : task.type === 'measure' ? '0 ± 0' : 'Ответ' + unit;
+  const format = task.line === 19 && task.localMechanics ? 'Число и погрешность подряд' : task.sourceId === '139558' ? 'Три числа через запятую' : task.key?.rule === 'tuple' ? 'Числа через ;' : task.type === 'measure' ? '0 ± 0' : 'Ответ' + unit;
   const accepted = task.key?.accepted ?? [task.answer];
   const signed = accepted.some(value => /^[-−]/.test(String(value).trim()));
   const keyboard = task.key?.rule === 'tuple' || task.type === 'measure' || signed ? 'text' : task.type === 'number' ? 'decimal' : 'numeric';
@@ -722,7 +734,7 @@ function taskCard(task, standalone, number, inFeed = false) {
       <div class="task-links tr" data-solution-link hidden></div>` : ''}
     ${task.hint ? `<details class="ege-solution"><summary>Подсказка</summary><p>${escapeHTML(task.hint)}</p></details>` : ''}
     ${solutionMarkup(task)}
-    ${!task.localMechanics && state.view !== 'homework' && !reference && canAssign(task) ? `<div class="task-links tr">
+    ${state.view !== 'homework' && !reference && canAssign(task) ? `<div class="task-links tr">
       <button type="button" class="linkbtn" data-homework-add aria-pressed="${progress.homework.includes(task.id)}">${progress.homework.includes(task.id) ? 'В домашке' : 'В домашку'}</button>
       <output data-homework-status aria-live="polite"></output></div>` : ''}
     ${mountedSnapshot && task.key?.credit ? `<p class="muted">Ключ · ${escapeHTML(task.key.credit)}</p>` : ''}
@@ -769,7 +781,7 @@ function enlarge(visual) {
 // Measure transparent side margins only. Zoom and the board keep the full file.
 function fitLessonDiagram(image) {
   const button = image.closest('.pair-view .ege-visual-open');
-  if (!button || !image.src.endsWith('.png')) return;
+  if (!button || !/^data:image\/(png|webp);/.test(image.src) && !image.src.endsWith('.png')) return;
   const {naturalWidth:w, naturalHeight:h} = image;
   if (w < 400 || w*h > 4500000) return;
   const canvas = document.createElement('canvas');
@@ -840,7 +852,7 @@ async function drawOriginal(task, article) {
       const template = document.createElement('template');
       template.innerHTML = card.html;
       for (const el of template.content.querySelectorAll('*')) {
-        if (!/^(P|DIV|IMG|BR|FIGURE|SPAN|SUP|LI|OL|CENTER)$/.test(el.tagName)) throw new Error('Unexpected condition element');
+        if (!/^(P|DIV|IMG|BR|FIGURE|SPAN|SUP|LI|OL|CENTER|DL|DT|DD|TABLE|TBODY|COLGROUP|COL|TR|TD)$/.test(el.tagName)) throw new Error('Unexpected condition element');
         if (el.tagName !== 'IMG') {
           if (el.attributes.length) throw new Error('Unexpected attributes');
           continue;
@@ -857,7 +869,7 @@ async function drawOriginal(task, article) {
       }
       body.replaceChildren(template.content);
       const frogButton = article.querySelector('[data-frog-task]');
-      frogButton.dataset.localHint = firstStep(task);
+      frogButton.dataset.localHint = task.firstStep || firstStep(task);
       frogButton.dataset.localTitle = taskLabel(task) + ' · №' + task.sourceId;
       frogButton.disabled = false;
     } else body.replaceChildren(renderParts(card.parts, fail, options));
@@ -1193,6 +1205,14 @@ function updateTopicPanel(panel, href, focusName = '') {
 
 view.addEventListener('click', event => {
   const target = event.target;
+  const collapse = target.closest('[data-collapse-topic]');
+  if (collapse) {
+    const trigger = collapse.closest('.ege-practice-block').querySelector('[data-topic-toggle]');
+    toggleTopic(trigger, false);
+    trigger.focus({preventScroll:true});
+    trigger.scrollIntoView({block:'start', behavior:'instant'});
+    return;
+  }
   const priority = target.closest('[data-priority]');
   if (priority) {
     state.priority = state.priority ? '' : 'recommended';
@@ -1289,7 +1309,7 @@ view.addEventListener('change', event => {
 
 let bank;
 const packs = new Map();
-import {unpack} from '../../mechanics/access.mjs';
+import {unpack} from '../../mechanics/access.mjs?v=thermal1';
 async function picture(src) {
   const key = src.split('/').pop();
   const name = bank.packs[key];
@@ -1301,7 +1321,18 @@ async function picture(src) {
   return (await packs.get(name))[key];
 }
 export async function start(data, subjects) {
+  const bar = document.querySelector('.topbar');
+  if (bar && window.ResizeObserver) {
+    new ResizeObserver(() => view.style.setProperty('--topbar-height', Math.ceil(bar.getBoundingClientRect().height) + 'px')).observe(bar);
+  }
   bank = data;
+  const thermal = await unpack('thermal.bin');
+  Object.assign(bank.packs, thermal.packs);
+  Object.assign(bank.cards, thermal.cards);
+  const sectionId = 'thermodynamics';
+  subjects.tasks = subjects.tasks.filter(t => t.block !== sectionId).concat(thermal.tasks);
+  subjects.modules = thermal.modules.concat(subjects.modules.filter(m => m.section !== sectionId));
+  subjects.blocks = subjects.blocks.map(b => b.id === sectionId ? {...b, title:'МКТ и термодинамика'} : b);
   let inventory, curriculum;
   [course, variant, inventory, keys, authorInventory, curriculum] = await Promise.all([
     readJSON(new URL('../../lessons/ege.json', import.meta.url)),
@@ -1319,6 +1350,13 @@ export async function start(data, subjects) {
   for (const [id,label] of subjects.labels) if (!c.labels.has(id)) c.labels.set(id,label);
   for (const lesson of course.lessons) if (lesson.block !== 'mechanics') c.lessons.set(lesson.id,lesson);
   for (const [topic,ids] of subjects.byTopic) if (ids.some(id=>c.lessons.get(id)?.block !== 'mechanics')) c.byTopic.set(topic,ids);
+  for (const lesson of thermal.lessons) {
+    c.lessons.set(lesson.id, lesson);
+    for (const topic of lesson.topics) {
+      c.labels.set(topic.id, topic.title);
+      c.byTopic.set(topic.id, [lesson.id, ...(c.byTopic.get(topic.id) ?? [])]);
+    }
+  }
   for (const task of subjects.tasks) {
     task.extraTopics ??= [];
     task.legacyLessons = task.extraTopics.flatMap(topic=>c.byTopic.get(topic) ?? []);
@@ -1329,10 +1367,18 @@ export async function start(data, subjects) {
   c.practiceModules = c.practiceModules.filter(m=>m.section==='mechanics').concat(subjects.modules);
   for (const m of subjects.modules) for (const b of m.blocks) {
     b.tasks = b.tasks.map(id=>c.byId.get(id));
-    b.lesson = b.tasks[0].lesson;
+    b.lesson ??= b.tasks[0].lesson;
+    if (m.section === sectionId) {
+      for (const task of b.tasks) {
+        if (task.block !== sectionId) {
+          task.extraTopics.push(b.id);
+          task.legacyLessons.push(b.lesson);
+        }
+      }
+    }
   }
   c.practiceBlocks = c.practiceModules.flatMap(m=>m.blocks);
-  if (c.byId.size !== 2496) throw Error('Incomplete EGE bank');
+  if (c.byId.size !== curriculum.mechanics.length + subjects.tasks.length) throw Error('Incomplete EGE bank');
   window.addEventListener('popstate', async event => {
     await render();
     if (!location.hash && Number.isFinite(event.state?.scroll)) window.scrollTo(0, event.state.scroll);
