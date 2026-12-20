@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eee9ff">
+<link rel="icon" href="data:,">
+<title>Карточки по физике · ОГЭ</title>
+<style>
+:root{color-scheme:light;--bg:#eee9ff;--paper:#fff;--ink:#22163b;--muted:#584b72;--purple:#5232a5;--deep:#32206a;--line:#d7ccef;--soft:#f5f0ff;--amber:#ffd485;--good:#17613b;--bad:#8c2f2c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui,sans-serif}
+main{width:min(1070px,100%);margin:auto;padding:clamp(16px,5vw,52px)}
+header{display:grid;grid-template-columns:1fr minmax(112px,235px);align-items:end;gap:12px;margin-bottom:24px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2.4rem,7vw,5.2rem);line-height:.98;letter-spacing:-.07em;text-wrap:balance}
+header p{font-weight:750;color:var(--purple);margin-bottom:10px}
+header svg{width:100%;height:auto;color:var(--purple)}
+button,input,select{font:inherit}
+button,select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 13px;font-weight:650;touch-action:manipulation}
+button{cursor:pointer;transition:background .13s ease,border-color .13s ease}
+button:hover:enabled,select:hover:enabled{border-color:var(--purple);background:#faf7ff}
+button:active:enabled{background:#e8dcff}
+button:disabled,select:disabled{opacity:.68}
+:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+a{color:var(--purple)}
+.skip{position:absolute;top:6px;left:8px;padding:8px;background:#fff;z-index:1}
+.skip:not(:focus){transform:translateY(-150%)}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);align-items:start;gap:18px}
+.sidebar{display:grid;gap:6px;scroll-margin-top:12px}
+.modes-link{display:none}
+.sidebar button{text-align:left}
+.sidebar button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.sidebar p{color:var(--muted);font-size:.875rem;margin:5px 2px 0}
+.card{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(15px,4vw,36px);box-shadow:0 12px 33px #3825750c}
+.top{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;color:var(--muted);font-size:.875rem;font-weight:700;font-variant-numeric:tabular-nums}
+progress{width:100%;height:7px;accent-color:var(--purple)}
+.prompt{font-size:clamp(1.45rem,3.8vw,2.4rem);line-height:1.13;letter-spacing:-.035em;margin:19px 0 15px;text-wrap:balance;overflow-wrap:anywhere}
+.instruction{color:var(--muted);margin:14px 0 8px}
+.options{display:grid;gap:7px}
+.option{width:100%;display:grid;grid-template-columns:26px minmax(0,1fr);align-items:center;gap:9px;text-align:left;overflow-wrap:anywhere}
+.option[aria-pressed=true]{border-color:var(--purple);background:#eee5ff;color:var(--deep)}
+.keycap{display:inline-grid;place-items:center;min-height:25px;border:1px solid var(--line);border-radius:5px;background:#fff;color:var(--deep);font-size:.82rem}
+.correct,.option.correct[aria-pressed]{background:#e9f8ee;border-color:#96c4a8;color:var(--good);opacity:1}
+.wrong,.option.wrong[aria-pressed]{background:#fff1ee;border-color:#e0aaa1;color:var(--bad);opacity:1}
+.option-list{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.option-list li{display:grid;grid-template-columns:26px minmax(0,1fr);align-items:start;gap:9px;background:var(--soft);border-radius:8px;padding:8px 10px}
+.match{display:grid;gap:8px;margin:12px 0}
+.match label{display:grid;grid-template-columns:minmax(0,1fr) minmax(84px,auto);align-items:center;gap:10px;padding:8px;border:1px solid var(--line);border-radius:8px}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+button.primary{background:var(--amber);border-color:#ad8039}
+button.primary:hover:enabled{background:#ffdfaa;border-color:#9c6a22}
+.feedback{margin-top:13px;border-inline-start:4px solid var(--purple);background:var(--soft);padding:10px 12px;border-radius:0 8px 8px 0}
+.feedback:empty{display:none}
+.feedback p+p{margin-top:6px}
+footer{margin-top:16px;color:var(--muted);font-size:.9rem}
+summary{cursor:pointer;font-weight:650}
+footer p{margin-top:6px}
+[hidden]{display:none!important}
+@media(max-width:740px){
+ header{grid-template-columns:1fr 100px;margin-bottom:16px}
+ .layout{display:flex;flex-direction:column;gap:12px}
+ .modes-link{display:inline-flex;align-items:center;min-height:44px;margin-bottom:8px;font-weight:700}
+ .card{width:100%}
+ .sidebar{order:2;width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sidebar p{grid-column:1/-1}
+}
+@media(max-width:360px){header{grid-template-columns:1fr}header svg{display:none}.top{gap:7px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#quiz">К заданию</a>
+<main>
+<header>
+<div><p>ОГЭ по физике</p><h1>Карточки на соответствие</h1></div>
+<svg viewBox="0 0 220 130" aria-hidden="true" focusable="false">
+<rect x="7" y="12" width="206" height="111" rx="18" fill="#faf7ff" stroke="currentColor" stroke-width="2"/>
+<path d="M37 87a77 54 0 0 1 146 0M48 75l9 5m11-25 7 8m16-21 4 9m15-14v10m19-5-4 9m27 4-7 8m27 12-9 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+<path d="M110 90l40-38" fill="none" stroke="#ad6b12" stroke-width="4" stroke-linecap="round"/>
+<circle cx="110" cy="90" r="6" fill="#ffd485" stroke="currentColor" stroke-width="2"/>
+<text x="110" y="112" text-anchor="middle" fill="currentColor" font-family="system-ui" font-weight="800" font-size="15">V</text>
+</svg>
+</header>
+<a class="modes-link" href="#modes">Выбрать режим ↓</a>
+<div class="layout">
+<nav id="modes" class="sidebar" aria-label="Режимы тренировки">
+<button type="button" data-mode="quick">Быстрый раунд</button>
+<button type="button" data-mode="measure">Что измеряет прибор</button>
+<button type="button" data-mode="principle">Как работает устройство</button>
+<button type="button" data-mode="type">Понятия · № 1</button>
+<button type="button" data-mode="scientist">Учёные и опыты</button>
+<button type="button" data-mode="exam">Как на ОГЭ · № 2</button>
+<button type="button" data-mode="review">Мои ошибки <span id="error-count"></span></button>
+<p id="storage-note"></p>
+</nav>
+<section id="quiz" class="card" tabindex="-1" aria-label="Текущая карточка">
+<div class="top" id="progress-row">
+<span id="mode-label"></span><progress id="progress" aria-label="Прогресс раунда"></progress><span id="position"></span>
+</div>
+<div id="exercise"></div>
+<div id="feedback" class="feedback" role="status" aria-atomic="true"></div>
+<div class="actions" id="actions"></div>
+<noscript>Чтобы проверять ответы, разреши JavaScript в браузере.</noscript>
+</section>
+</div>
+<footer>
+<details><summary>Как устроена тренировка и откуда задания</summary>
+<p>В быстром раунде 12 карточек. В режиме «Как на ОГЭ» у задания две строки. Ответ записывают цифрами в порядке А, Б. За две верные позиции — 2 балла, за одну — 1.</p>
+<p>Карточки сформулированы своими словами по <a href="https://fipi.ru/oge/demoversii-specifikacii-kodifikatory/">материалам ФИПИ</a> и <a href="https://repka-school.ru/zadachi/oge-fizika/2">доступной подборке открытого банка</a>. Учёные и опыты — отдельное тематическое повторение.</p>
+</details>
+</footer>
+</main>
+<script type="application/json" id="bank">[{"id": "measure-1", "topic": "measure", "title": "Вольтметр", "answer": "Электрическое напряжение", "note": "Показывает разность потенциалов между двумя точками. Подключают параллельно участку, единица — вольт.", "core": true}, {"id": "measure-2", "topic": "measure", "title": "Амперметр", "answer": "Сила тока", "note": "Показывает, какой заряд проходит через сечение за единицу времени. Подключают последовательно, единица — ампер.", "core": true}, {"id": "measure-3", "topic": "measure", "title": "Омметр", "answer": "Электрическое сопротивление", "note": "Шкала или экран показывают сопротивление в омах.", "core": true}, {"id": "measure-4", "topic": "measure", "title": "Ваттметр", "answer": "Электрическая мощность", "note": "Показывает скорость передачи электрической энергии. Единица — ватт.", "core": true}, {"id": "measure-5", "topic": "measure", "title": "Электросчётчик", "answer": "Потреблённая электрическая энергия", "note": "Домашний счётчик учитывает энергию, обычно в кВт·ч.", "core": true}, {"id": "measure-6", "topic": "measure", "title": "Электрометр", "answer": "Электрический заряд", "note": "В школьных задачах градуированный электрометр позволяет оценивать заряд по отклонению стрелки.", "core": true}, {"id": "measure-7", "topic": "measure", "title": "Гальванометр", "answer": "Малый электрический ток", "note": "Чувствительный прибор обнаруживает слабый ток. По стороне отклонения стрелки можно определить его направление.", "core": false}, {"id": "measure-8", "topic": "measure", "title": "Термометр", "answer": "Температура", "note": "Температуру воздуха и жидкости измеряют термометром подходящего типа.", "core": true}, {"id": "measure-9", "topic": "measure", "title": "Барометр", "answer": "Атмосферное давление", "note": "Он показывает давление воздуха. Барометр-анероид обходится без жидкости.", "core": true}, {"id": "measure-10", "topic": "measure", "title": "Манометр на закрытом сосуде", "answer": "Давление газа или жидкости в сосуде", "note": "Жидкостный манометр может показывать разность между давлением газа и атмосферным.", "core": true}, {"id": "measure-11", "topic": "measure", "title": "Ареометр", "answer": "Плотность жидкости", "note": "В более плотной жидкости поплавок погружается меньше.", "core": true}, {"id": "measure-12", "topic": "measure", "title": "Гигрометр", "answer": "Относительная влажность воздуха", "note": "Волосной гигрометр использует изменение длины волоса, психрометр — разность показаний двух термометров.", "core": true}, {"id": "measure-13", "topic": "measure", "title": "Динамометр", "answer": "Сила", "note": "По растяжению пружины находят силу. Так можно измерить и силу трения при равномерном движении.", "core": true}, {"id": "measure-14", "topic": "measure", "title": "Весы", "answer": "Масса тела", "note": "Результат обычного взвешивания записывают в килограммах. Рычажные весы сравнивают массу с эталонной.", "core": true}, {"id": "measure-15", "topic": "measure", "title": "Мензурка с налитой жидкостью", "answer": "Объём жидкости", "note": "Объём отсчитывают по шкале. У измерительного цилиндра тоже есть шкала объёма.", "core": true}, {"id": "measure-16", "topic": "measure", "title": "Мензурка: тело неправильной формы целиком погрузили в воду", "answer": "Объём погружённого тела", "note": "Из конечного объёма вычитают начальный. Тело не должно растворяться и впитывать жидкость.", "core": false}, {"id": "measure-17", "topic": "measure", "title": "Секундомер", "answer": "Промежуток времени", "note": "Запуск и остановка задают начало и конец измерения. Единица СИ — секунда.", "core": true}, {"id": "measure-18", "topic": "measure", "title": "Спидометр", "answer": "Скорость движения", "note": "Показывает текущую скорость автомобиля, часто в км/ч.", "core": true}, {"id": "measure-19", "topic": "measure", "title": "Акселерометр", "answer": "Ускорение", "note": "Датчик отслеживает ускорение. В учебной задаче результат выражают в м/с².", "core": true}, {"id": "measure-20", "topic": "measure", "title": "Линейка", "answer": "Длина", "note": "Длина равна разности отсчётов у двух концов предмета.", "core": true}, {"id": "measure-21", "topic": "measure", "title": "Высотомер", "answer": "Высота", "note": "У барометрического высотомера показание рассчитывается по давлению воздуха.", "core": false}, {"id": "measure-22", "topic": "measure", "title": "Эхолот", "answer": "Глубина", "note": "Прибор измеряет время прохода сигнала до дна и обратно. Глубина равна половине пройденного звуком пути.", "core": false}, {"id": "measure-23", "topic": "measure", "title": "Спектрометр", "answer": "Длина световой волны и частота по спектру", "note": "По положению линии спектра можно найти её длину волны.", "core": false}, {"id": "measure-24", "topic": "measure", "title": "Градуированный спектроскоп", "answer": "Длина световой волны и частота по спектру", "note": "По известной длине волны спектральной линии можно определить её частоту: ν = c/λ.", "core": false}, {"id": "measure-25", "topic": "measure", "title": "Индивидуальный дозиметр", "answer": "Полученная доза излучения", "note": "Индивидуальный дозиметр учитывает дозу облучения; энергия одной частицы — другая величина.", "core": true}, {"id": "measure-26", "topic": "measure", "title": "Камера Вильсона", "answer": "Трек заряженной частицы", "note": "Фиксирует видимый след. Энергию можно оценить косвенно по длине пробега в известной среде или по кривизне трека в заданном магнитном поле.", "core": false}, {"id": "type-27", "topic": "type", "title": "Динамометр", "answer": "Прибор", "note": "Это предмет, которым измеряют силу.", "core": true}, {"id": "type-28", "topic": "type", "title": "Сила", "answer": "Физическая величина", "note": "Её можно измерить. Результат записывают, например, в ньютонах.", "core": true}, {"id": "type-29", "topic": "type", "title": "Ньютон", "answer": "Единица измерения", "note": "Это единица силы. Фамилия учёного и название единицы пишутся по-разному в обычном тексте.", "core": false}, {"id": "type-30", "topic": "type", "title": "Напряжение", "answer": "Физическая величина", "note": "Его измеряют вольтметром и выражают в вольтах.", "core": true}, {"id": "type-31", "topic": "type", "title": "Вольт", "answer": "Единица измерения", "note": "В вольтах записывают напряжение.", "core": false}, {"id": "type-32", "topic": "type", "title": "Вольтметр", "answer": "Прибор", "note": "Его показание даёт напряжение.", "core": true}, {"id": "type-33", "topic": "type", "title": "Ампер", "answer": "Единица измерения", "note": "В амперах записывают силу тока.", "core": false}, {"id": "type-34", "topic": "type", "title": "Термометр", "answer": "Прибор", "note": "Им измеряют температуру.", "core": false}, {"id": "type-35", "topic": "type", "title": "Секунда", "answer": "Единица измерения", "note": "В секундах выражают промежутки времени.", "core": false}, {"id": "type-36", "topic": "type", "title": "Плотность", "answer": "Физическая величина", "note": "Равна отношению массы к объёму.", "core": false}, {"id": "type-37", "topic": "type", "title": "Диффузия", "answer": "Физическое явление", "note": "Из-за теплового движения частицы веществ перемешиваются.", "core": true}, {"id": "type-38", "topic": "type", "title": "Иней на траве", "answer": "Физическое явление", "note": "Водяной пар непосредственно превращается в лёд. Это десублимация.", "core": false}, {"id": "type-39", "topic": "type", "title": "Масса", "answer": "Физическая величина", "note": "Массу измеряют весами и записывают в килограммах.", "core": false}, {"id": "type-40", "topic": "type", "title": "Килограмм", "answer": "Единица измерения", "note": "Основная единица массы в СИ.", "core": false}, {"id": "type-41", "topic": "type", "title": "Преломление света", "answer": "Физическое явление", "note": "На границе сред световой луч обычно меняет направление.", "core": true}, {"id": "type-42", "topic": "type", "title": "Мензурка", "answer": "Прибор", "note": "У сосуда есть шкала для измерения объёма.", "core": false}, {"id": "type-43", "topic": "type", "title": "Электромагнитная индукция", "answer": "Физическое явление", "note": "При изменении магнитного потока возникает ЭДС индукции.", "core": false}, {"id": "type-44", "topic": "type", "title": "Паскаль", "answer": "Единица измерения", "note": "1 Па равен 1 Н/м².", "core": false}, {"id": "type-45", "topic": "type", "title": "Сопротивление", "answer": "Физическая величина", "note": "Его измеряют в омах.", "core": false}, {"id": "type-46", "topic": "type", "title": "Спидометр", "answer": "Прибор", "note": "Он показывает скорость движения.", "core": false}, {"id": "principle-47", "topic": "principle", "title": "Гидравлический пресс", "answer": "Передача давления жидкостью по закону Паскаля", "note": "Дополнительное давление передаётся по жидкости. При одинаковом давлении больший поршень даёт большую силу.", "core": true}, {"id": "principle-48", "topic": "principle", "title": "U-образный жидкостный манометр", "answer": "Зависимость давления от высоты столба жидкости", "note": "Разность уровней показывает разность давлений: Δp = ρgΔh.", "core": true}, {"id": "principle-49", "topic": "principle", "title": "Медицинская пипетка", "answer": "Действие атмосферного давления", "note": "Когда резиновый колпачок отпускают, давление внутри падает, и воздух снаружи вдавливает жидкость в пипетку.", "core": true}, {"id": "principle-50", "topic": "principle", "title": "Поршневой жидкостный насос на всасывании", "answer": "Действие атмосферного давления", "note": "Поршень уменьшает давление над жидкостью, и наружное давление поднимает её в насос.", "core": false}, {"id": "principle-51", "topic": "principle", "title": "Ртутный барометр", "answer": "Равновесие столба жидкости под действием атмосферного давления", "note": "Атмосферное давление уравновешивает давление столба ртути.", "core": false}, {"id": "principle-52", "topic": "principle", "title": "Барометр-анероид", "answer": "Упругая деформация герметичной коробки", "note": "При изменении давления коробка сжимается или распрямляется. Механизм двигает стрелку.", "core": true}, {"id": "principle-53", "topic": "principle", "title": "Барометрический высотомер", "answer": "Падение атмосферного давления с высотой", "note": "По давлению и принятой модели атмосферы прибор оценивает высоту.", "core": false}, {"id": "principle-54", "topic": "principle", "title": "Ареометр", "answer": "Условие плавания тела", "note": "В равновесии сила Архимеда равна силе тяжести. Чем плотнее жидкость, тем меньший объём нужно вытеснить.", "core": true}, {"id": "principle-55", "topic": "principle", "title": "Метеорологический аэростат", "answer": "Выталкивающая сила воздуха", "note": "Воздух действует на оболочку с выталкивающей силой. При избытке подъёмной силы шар поднимается.", "core": false}, {"id": "principle-56", "topic": "principle", "title": "Шлюз", "answer": "Установление уровня в сообщающихся сосудах", "note": "Камеру соединяют с верхним или нижним бьефом. Уровни воды выравниваются.", "core": true}, {"id": "principle-57", "topic": "principle", "title": "Водопровод с водонапорной башней", "answer": "Давление столба воды", "note": "Разность высот между уровнем воды в башне и краном создаёт напор.", "core": false}, {"id": "principle-58", "topic": "principle", "title": "Пружинный динамометр", "answer": "Закон Гука", "note": "В пределах упругости удлинение пружины пропорционально силе.", "core": true}, {"id": "principle-59", "topic": "principle", "title": "Рычажные весы", "answer": "Равенство моментов сил", "note": "У равноплечих весов равные грузы с двух сторон дают равные по модулю моменты.", "core": true}, {"id": "principle-60", "topic": "principle", "title": "Неподвижный блок", "answer": "Равные плечи сил и смена направления тяги", "note": "В идеальной схеме силы по краям колеса приложены с плечом R. За свободный конец можно тянуть вниз.", "core": false}, {"id": "principle-61", "topic": "principle", "title": "Один подвижный блок с двумя вертикальными ветвями", "answer": "Сложение натяжений двух опорных ветвей", "note": "Две ветви тянут вверх, поэтому при равномерном подъёме груз 120 Н можно держать силой 60 Н, если пренебречь массой блока и трением.", "core": true}, {"id": "principle-62", "topic": "principle", "title": "Наклонная плоскость", "answer": "Выигрыш в силе за счёт большего пути", "note": "В идеальном случае F·L = mgh. При большей длине L на той же высоте нужна меньшая сила.", "core": false}, {"id": "principle-63", "topic": "principle", "title": "Подшипник качения", "answer": "Замена трения скольжения трением качения", "note": "Шарики или ролики перекатываются между кольцами.", "core": false}, {"id": "principle-64", "topic": "principle", "title": "Ракета", "answer": "Реактивное движение", "note": "Газы получают импульс в одну сторону, ракета — в противоположную.", "core": true}, {"id": "principle-65", "topic": "principle", "title": "Эхолот", "answer": "Отражение звуковых волн", "note": "Эхо возвращается от дна. По задержке определяют расстояние.", "core": true}, {"id": "principle-66", "topic": "principle", "title": "Ультразвуковая диагностика", "answer": "Отражение ультразвука на границах сред", "note": "Часть волны отражается, когда меняются акустические свойства ткани.", "core": false}, {"id": "principle-67", "topic": "principle", "title": "Жидкостный термометр", "answer": "Тепловое расширение жидкости", "note": "При нагревании объём жидкости растёт, и столбик поднимается по узкому капилляру.", "core": true}, {"id": "principle-68", "topic": "principle", "title": "Термос", "answer": "Ослабление теплопроводности, конвекции и излучения", "note": "Вакуумный зазор ослабляет передачу тепла веществом, отражающее покрытие снижает обмен излучением.", "core": true}, {"id": "principle-69", "topic": "principle", "title": "Воздух возле батареи отопления", "answer": "Конвекция", "note": "Тёплый воздух поднимается, а более холодный занимает его место.", "core": true}, {"id": "principle-70", "topic": "principle", "title": "Психрометр", "answer": "Охлаждение при испарении", "note": "Смоченный термометр обычно показывает меньше. В сухом воздухе разность больше.", "core": true}, {"id": "principle-71", "topic": "principle", "title": "Фитиль", "answer": "Капиллярное поднятие жидкости", "note": "Смачивание и поверхностное натяжение помогают жидкости двигаться по узким промежуткам.", "core": false}, {"id": "principle-72", "topic": "principle", "title": "Волосной гигрометр", "answer": "Изменение длины волоса при изменении влажности", "note": "Волос удлиняется или укорачивается и передаёт перемещение стрелке.", "core": false}, {"id": "principle-73", "topic": "principle", "title": "Паровая турбина", "answer": "Внутренняя энергия пара → механическая энергия", "note": "Пар расширяется и вращает лопатки турбины.", "core": true}, {"id": "principle-74", "topic": "principle", "title": "Двигатель внутреннего сгорания", "answer": "Внутренняя энергия горячих газов → механическая энергия", "note": "Расширяющиеся при сгорании топлива газы совершают работу над поршнем.", "core": true}, {"id": "principle-75", "topic": "principle", "title": "Электроскоп", "answer": "Отталкивание одноимённых зарядов", "note": "На листочках возникает заряд одного знака, поэтому они расходятся.", "core": true}, {"id": "principle-76", "topic": "principle", "title": "Школьный стрелочный электрометр", "answer": "Отталкивание одноимённых зарядов", "note": "В школьной модели сила отталкивания влияет на угол отклонения стрелки.", "core": false}, {"id": "principle-77", "topic": "principle", "title": "Компас", "answer": "Действие магнитного поля Земли на магнитную стрелку", "note": "Стрелка — постоянный магнит. Она ориентируется вдоль горизонтальной составляющей поля Земли.", "core": true}, {"id": "principle-78", "topic": "principle", "title": "Реостат", "answer": "Зависимость сопротивления от длины проводника", "note": "Ползунок меняет длину проволоки в цепи. При неизменных материале и сечении сопротивление растёт с длиной.", "core": true}, {"id": "principle-79", "topic": "principle", "title": "Электромагнит", "answer": "Магнитное действие тока", "note": "Ток в катушке создаёт магнитное поле. Железный сердечник его усиливает.", "core": true}, {"id": "principle-80", "topic": "principle", "title": "Электродвигатель постоянного тока", "answer": "Действие магнитного поля на проводник с током", "note": "Силы на сторонах рамки создают момент. Электрическая энергия переходит в механическую.", "core": true}, {"id": "principle-81", "topic": "principle", "title": "Генератор электрического тока", "answer": "Электромагнитная индукция", "note": "При вращении меняется магнитный поток через катушку. Механическая энергия переходит в электрическую.", "core": true}, {"id": "principle-82", "topic": "principle", "title": "Стрелочный магнитоэлектрический амперметр", "answer": "Зависимость магнитной силы на проводник от тока", "note": "Магнитное поле поворачивает рамку с током, а пружина уравновешивает момент.", "core": false}, {"id": "principle-83", "topic": "principle", "title": "Демонстрационный стрелочный гальванометр", "answer": "Действие магнитного поля на рамку с током", "note": "Даже малый ток вызывает отклонение чувствительной стрелки.", "core": false}, {"id": "principle-84", "topic": "principle", "title": "Стрелочный магнитоэлектрический вольтметр", "answer": "Действие магнитного поля на рамку с током", "note": "Напряжение вызывает ток через рамку с большим добавочным сопротивлением.", "core": false}, {"id": "principle-85", "topic": "principle", "title": "Электрический чайник", "answer": "Тепловое действие тока", "note": "Элемент нагревается при прохождении тока и передаёт тепло воде.", "core": true}, {"id": "principle-86", "topic": "principle", "title": "Электрическая плитка со спиралью", "answer": "Тепловое действие тока", "note": "Электрический ток нагревает спираль.", "core": false}, {"id": "principle-87", "topic": "principle", "title": "Электрический утюг", "answer": "Тепловое действие тока", "note": "Ток нагревает элемент, а тот — подошву утюга.", "core": false}, {"id": "principle-88", "topic": "principle", "title": "Плавкий предохранитель", "answer": "Тепловое действие тока", "note": "При слишком большом токе вставка нагревается, плавится и разрывает цепь.", "core": false}, {"id": "principle-89", "topic": "principle", "title": "Лампа накаливания", "answer": "Тепловое действие тока", "note": "Ток разогревает нить до температуры, при которой она ярко светится.", "core": true}, {"id": "principle-90", "topic": "principle", "title": "Люминесцентная лампа", "answer": "Свечение при электрическом разряде и люминесценция", "note": "Разряд создаёт ультрафиолет, а люминофор преобразует его в видимый свет.", "core": false}, {"id": "principle-91", "topic": "principle", "title": "Гальванический элемент", "answer": "Химическая энергия → электрическая энергия", "note": "Химические реакции поддерживают разность потенциалов на электродах.", "core": true}, {"id": "principle-92", "topic": "principle", "title": "Солнечная батарея", "answer": "Энергия света → электрическая энергия", "note": "Освещение полупроводника создаёт условия для появления тока во внешней цепи.", "core": false}, {"id": "principle-93", "topic": "principle", "title": "Зеркальный перископ", "answer": "Зеркальное отражение света", "note": "Два плоских зеркала меняют направление хода луча.", "core": true}, {"id": "principle-94", "topic": "principle", "title": "Зеркальный телескоп", "answer": "Отражение света", "note": "Вогнутое зеркало собирает свет от удалённого объекта.", "core": false}, {"id": "principle-95", "topic": "principle", "title": "Очки с линзами", "answer": "Преломление света", "note": "Линзы меняют ход лучей, помогая получить резкое изображение на сетчатке.", "core": true}, {"id": "principle-96", "topic": "principle", "title": "Лупа", "answer": "Преломление света", "note": "Собирающая линза даёт увеличенное мнимое изображение, если предмет ближе фокуса.", "core": false}, {"id": "principle-97", "topic": "principle", "title": "Фотоаппарат", "answer": "Преломление света", "note": "Объектив строит действительное изображение на матрице или плёнке.", "core": true}, {"id": "principle-98", "topic": "principle", "title": "Оптический микроскоп", "answer": "Преломление света", "note": "Объектив и окуляр с линзами дают увеличение.", "core": false}, {"id": "principle-99", "topic": "principle", "title": "Проекционный аппарат", "answer": "Преломление света", "note": "Объектив создаёт увеличенное действительное изображение на экране.", "core": false}, {"id": "principle-100", "topic": "principle", "title": "Оптический световод", "answer": "Полное внутреннее отражение", "note": "Свет удерживается в сердцевине при отражении от границы с оболочкой.", "core": true}, {"id": "principle-101", "topic": "principle", "title": "Призменный спектроскоп", "answer": "Дисперсия света", "note": "Цвета преломляются на разные углы и разделяются.", "core": true}, {"id": "principle-102", "topic": "principle", "title": "Счётчик Гейгера", "answer": "Ионизация газа и электронная лавина", "note": "Частица создаёт ионы, затем ударная ионизация даёт импульс тока.", "core": true}, {"id": "principle-103", "topic": "principle", "title": "Камера Вильсона", "answer": "Конденсация пересыщенного пара на ионах", "note": "Капельки образуются вдоль следа, оставленного заряженной частицей.", "core": true}, {"id": "principle-104", "topic": "principle", "title": "Энергетический ядерный реактор", "answer": "Управляемая цепная реакция деления ядер", "note": "Высвобождаемая энергия нагревает теплоноситель.", "core": false}, {"id": "principle-105", "topic": "principle", "title": "Циклотрон", "answer": "Действие магнитного поля на движущуюся заряженную частицу", "note": "Магнитное поле искривляет траекторию. Разгоняет частицу электрическое поле.", "core": false}, {"id": "principle-106", "topic": "principle", "title": "Отклонение света в атмосфере", "answer": "Преломление света", "note": "Показатель преломления воздуха меняется с высотой, поэтому луч может идти по кривой.", "core": false}, {"id": "principle-107", "topic": "principle", "title": "Видимость освещённых матовых предметов", "answer": "Рассеянное отражение света", "note": "Свет рассеивается в разные стороны, и некоторые лучи попадают в глаз.", "core": false}, {"id": "principle-108", "topic": "principle", "title": "Ток в катушке при движении магнита", "answer": "Электромагнитная индукция", "note": "Движение магнита меняет магнитный поток через катушку.", "core": false}, {"id": "principle-109", "topic": "principle", "title": "Ворсинки прилипают к одежде после чистки щёткой", "answer": "Электризация при трении", "note": "Контакт и разделение материалов приводят к перераспределению заряда.", "core": false}, {"id": "principle-110", "topic": "principle", "title": "Капля заряжается при взаимодействии с воздухом", "answer": "Электризация при контакте и разделении", "note": "В учебном примере это относят к электризации при трении.", "core": false}, {"id": "principle-111", "topic": "principle", "title": "Ультразвуковой датчик расстояния", "answer": "Отражение ультразвуковых волн", "note": "Регистрирует отражённый импульс. Расстояние равно половине произведения скорости звука на время задержки.", "core": false}, {"id": "principle-112", "topic": "principle", "title": "Оптический датчик положения со шкалой", "answer": "Изменение сигнала при прохождении меток", "note": "Свет проходит через прозрачные участки шкалы и перекрывается непрозрачными. По меткам определяют положение.", "core": false}, {"id": "principle-113", "topic": "principle", "title": "Электронный датчик температуры с термистором", "answer": "Зависимость электрического сопротивления от температуры", "note": "Прибор регистрирует изменение сопротивления и переводит его в температурное показание.", "core": false}, {"id": "principle-114", "topic": "principle", "title": "Кварцевые часы", "answer": "Стабильные колебания кварцевого кристалла", "note": "Электроника поддерживает колебания резонатора и отсчитывает время по их числу.", "core": false}, {"id": "principle-115", "topic": "principle", "title": "Генератор постоянного тока с коллектором", "answer": "Электромагнитная индукция", "note": "В обмотке возникает ЭДС. Коллектор меняет подключение обмотки так, чтобы ток во внешней цепи сохранял направление.", "core": false}, {"id": "scientist-116", "topic": "scientist", "title": "Архимед", "answer": "Выталкивающая сила в жидкости и газе", "note": "Она равна весу вытесненной жидкости или газа.", "core": true}, {"id": "scientist-117", "topic": "scientist", "title": "Блез Паскаль", "answer": "Передача давления жидкостями и газами", "note": "Дополнительное давление в покоящейся жидкости передаётся во все стороны.", "core": true}, {"id": "scientist-118", "topic": "scientist", "title": "Эванджелиста Торричелли", "answer": "Опыт с ртутным столбом и атмосферным давлением", "note": "Атмосфера поддерживает столб ртути в закрытой сверху трубке.", "core": true}, {"id": "scientist-119", "topic": "scientist", "title": "Роберт Гук", "answer": "Связь силы упругости и деформации", "note": "При малой упругой деформации модуль силы пропорционален удлинению.", "core": true}, {"id": "scientist-120", "topic": "scientist", "title": "Исаак Ньютон", "answer": "Законы движения и всемирного тяготения", "note": "Законы Ньютона описывают связь сил, движения и взаимодействия тел.", "core": true}, {"id": "scientist-121", "topic": "scientist", "title": "Галилео Галилей", "answer": "Исследование падения тел и движения по наклонной плоскости", "note": "Наклонная плоскость позволяла замедлить движение и удобнее измерять время.", "core": false}, {"id": "scientist-122", "topic": "scientist", "title": "Роберт Броун", "answer": "Наблюдение беспорядочного движения взвешенных частиц", "note": "Частицы движутся из-за неравномерных ударов молекул среды.", "core": false}, {"id": "scientist-123", "topic": "scientist", "title": "Джеймс Джоуль и Эмилий Ленц", "answer": "Количество теплоты при прохождении тока", "note": "В резисторе Q = I²Rt при постоянных токе и сопротивлении.", "core": true}, {"id": "scientist-124", "topic": "scientist", "title": "Георг Ом", "answer": "Связь тока, напряжения и сопротивления участка цепи", "note": "Для участка цепи с постоянным сопротивлением I = U/R.", "core": true}, {"id": "scientist-125", "topic": "scientist", "title": "Ханс Кристиан Эрстед", "answer": "Отклонение магнитной стрелки рядом с проводом с током", "note": "Опыт показывает, что электрический ток создаёт магнитное поле.", "core": true}, {"id": "scientist-126", "topic": "scientist", "title": "Андре-Мари Ампер", "answer": "Взаимодействие проводников с током", "note": "Параллельные токи одного направления притягиваются, противоположных направлений — отталкиваются.", "core": false}, {"id": "scientist-127", "topic": "scientist", "title": "Майкл Фарадей", "answer": "Явление электромагнитной индукции", "note": "При изменении магнитного потока возникает ЭДС индукции.", "core": true}, {"id": "scientist-128", "topic": "scientist", "title": "Эмилий Ленц", "answer": "Правило направления индукционного тока", "note": "Поле индукционного тока противодействует изменению магнитного потока, вызвавшему этот ток.", "core": false}, {"id": "scientist-129", "topic": "scientist", "title": "Шарль Кулон", "answer": "Измерение силы взаимодействия зарядов крутильными весами", "note": "Сила между точечными зарядами обратно пропорциональна квадрату расстояния.", "core": false}, {"id": "scientist-130", "topic": "scientist", "title": "Алессандро Вольта", "answer": "Вольтов столб", "note": "Источник тока из чередующихся элементов с разными металлами и электролитом.", "core": false}, {"id": "scientist-131", "topic": "scientist", "title": "Анри Беккерель", "answer": "Открытие естественной радиоактивности урана", "note": "Соединения урана засвечивали фотопластинку в темноте.", "core": true}, {"id": "scientist-132", "topic": "scientist", "title": "Эрнест Резерфорд", "answer": "Рассеяние альфа-частиц и ядерная модель атома", "note": "Редкие отклонения на большие углы указывают на маленькое массивное положительное ядро.", "core": true}, {"id": "scientist-133", "topic": "scientist", "title": "Джозеф Джон Томсон", "answer": "Опыты с катодными лучами и открытие электрона", "note": "Он показал, что катодные лучи состоят из отрицательно заряженных частиц.", "core": false}, {"id": "scientist-134", "topic": "scientist", "title": "Чарлз Вильсон", "answer": "Камера для наблюдения треков частиц", "note": "След образуется из капелек вдоль цепочки ионов.", "core": false}, {"id": "scientist-135", "topic": "scientist", "title": "Джеймс Чедвик", "answer": "Открытие нейтрона", "note": "Нейтрон входит в состав атомных ядер и не имеет электрического заряда.", "core": false}, {"id": "scientist-136", "topic": "scientist", "title": "Мария Склодовская-Кюри и Пьер Кюри", "answer": "Исследования радиоактивности и открытие полония и радия", "note": "Радиоактивность руд оказалась выше, чем можно объяснить одним ураном.", "core": false}]</script>
+<script>
+const bank = JSON.parse(document.querySelector('#bank').textContent);
+const byId = id => document.getElementById(id);
+const exercise = byId('exercise');
+const actions = byId('actions');
+const feedback = byId('feedback');
+const letters = ['А', 'Б'];
+const modes = {
+  quick: 'Быстрый раунд', measure: 'Приборы', principle: 'Устройства',
+  type: 'Понятия', scientist: 'Учёные', exam: 'Как на ОГЭ', review: 'Мои ошибки'
+};
+const instructions = {
+  measure: 'Что измеряют этим прибором?',
+  principle: 'Какое явление или закономерность лежит в основе?',
+  type: 'К какой группе относится этот пример?',
+  scientist: 'С каким опытом или законом связан учёный?'
+};
+const storageKey = 'garik-oge-physics-errors-v1';
+const knownIds = new Set(bank.map(card => card.id));
+const quickCards = [
+  'Вольтметр', 'Амперметр', 'Динамометр', 'Мензурка с налитой жидкостью', 'Барометр', 'Гигрометр',
+  'Генератор электрического тока', 'Электродвигатель постоянного тока',
+  'Жидкостный термометр', 'Гидравлический пресс', 'Зеркальный перископ',
+  'Один подвижный блок с двумя вертикальными ветвями'
+];
+const storageNote = byId('storage-note');
+let mistakes = new Set();
+let state;
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+  if (Array.isArray(saved)) mistakes = new Set(saved.filter(id => knownIds.has(id)));
+  storageNote.textContent = 'Ошибки сохраняются в этом браузере.';
+} catch {
+  storageNote.textContent = 'Ошибки доступны, пока открыта страница.';
+}
+
+function saveMistakes() {
+  byId('error-count').textContent = '(' + mistakes.size + ')';
+  try {
+    localStorage.setItem(storageKey, JSON.stringify([...mistakes]));
+  } catch {
+    storageNote.textContent = 'Ошибки доступны, пока открыта страница.';
+  }
+}
+
+function shuffled(values) {
+  const copy = [...values];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+const relatedPrinciples = [
+  ['Тепловое действие тока', 'Свечение при электрическом разряде и люминесценция'],
+  ['Магнитное действие тока', 'Действие магнитного поля на проводник с током',
+    'Действие магнитного поля на рамку с током', 'Зависимость магнитной силы на проводник от тока',
+    'Действие магнитного поля на движущуюся заряженную частицу'],
+  ['Преломление света', 'Дисперсия света', 'Полное внутреннее отражение'],
+  ['Отражение света', 'Зеркальное отражение света', 'Рассеянное отражение света',
+    'Полное внутреннее отражение'],
+  ['Равновесие столба жидкости под действием атмосферного давления',
+    'Давление столба воды', 'Зависимость давления от высоты столба жидкости',
+    'Установление уровня в сообщающихся сосудах', 'Передача давления жидкостью по закону Паскаля',
+    'Действие атмосферного давления'],
+  ['Упругая деформация герметичной коробки', 'Закон Гука'],
+  ['Условие плавания тела', 'Выталкивающая сила воздуха'],
+  ['Условие плавания тела', 'Зависимость давления от высоты столба жидкости'],
+  ['Электризация при трении', 'Электризация при контакте и разделении',
+    'Отталкивание одноимённых зарядов'],
+  ['Внутренняя энергия пара → механическая энергия',
+    'Внутренняя энергия горячих газов → механическая энергия'],
+  ['Отражение ультразвука на границах сред', 'Отражение ультразвуковых волн', 'Отражение звуковых волн'],
+  ['Тепловое расширение жидкости', 'Капиллярное поднятие жидкости'],
+  ['Охлаждение при испарении', 'Тепловое расширение жидкости'],
+  ['Сложение натяжений двух опорных ветвей', 'Выигрыш в силе за счёт большего пути']
+];
+
+function similarPrinciples(a, b) {
+  return relatedPrinciples.some(group => group.includes(a) && group.includes(b));
+}
+
+const comparisonGroups = [
+  ['Вольтметр', 'Амперметр', 'Омметр', 'Ваттметр', 'Электросчётчик', 'Электрометр'],
+  ['Термометр', 'Гигрометр', 'Барометр', 'Манометр на закрытом сосуде', 'Ареометр'],
+  ['Динамометр', 'Весы', 'Акселерометр', 'Спидометр', 'Секундомер', 'Линейка'],
+  ['Мензурка с налитой жидкостью', 'Ареометр', 'Весы', 'Линейка', 'Манометр на закрытом сосуде'],
+  ['Индивидуальный дозиметр', 'Камера Вильсона', 'Спектрометр', 'Гальванометр'],
+  ['Электродвигатель постоянного тока', 'Генератор электрического тока',
+    'Электромагнит', 'Реостат', 'Электрический чайник', 'Электроскоп'],
+  ['Жидкостный термометр', 'Психрометр', 'Термос', 'Воздух возле батареи отопления',
+    'Фитиль', 'Волосной гигрометр'],
+  ['Гидравлический пресс', 'U-образный жидкостный манометр', 'Медицинская пипетка',
+    'Пружинный динамометр', 'Шлюз', 'Ареометр', 'Барометр-анероид'],
+  ['Зеркальный перископ', 'Очки с линзами', 'Призменный спектроскоп', 'Оптический световод',
+    'Эхолот', 'Оптический микроскоп'],
+  ['Один подвижный блок с двумя вертикальными ветвями', 'Неподвижный блок',
+    'Рычажные весы', 'Наклонная плоскость', 'Подшипник качения', 'Ракета']
+];
+
+function choices(cards, reverse) {
+  const topic = cards[0].topic;
+  const field = reverse ? 'title' : 'answer';
+  const correct = [...new Set(cards.map(card => card[field]))];
+  const distractors = [...new Set(bank.filter(card => card.topic === topic && (!reverse || card.core))
+    .map(card => card[field]))]
+    .filter(answer => !correct.includes(answer) &&
+      (topic !== 'principle' || !correct.some(value => similarPrinciples(value, answer))));
+  const nearTitles = comparisonGroups.filter(group => cards.some(card => group.includes(card.title))).flat();
+  const near = new Set(bank.filter(card => card.topic === topic && nearTitles.includes(card.title))
+    .map(card => card[field]));
+  const ordered = [...shuffled(distractors.filter(choice => near.has(choice))),
+    ...shuffled(distractors.filter(choice => !near.has(choice)))];
+  return shuffled([...correct, ...ordered.slice(0, 4 - correct.length)]);
+}
+
+function matchingCards() {
+  const tasks = [];
+  for (const topic of ['measure', 'principle']) {
+    const pool = shuffled(bank.filter(card => card.topic === topic && card.core));
+    for (let index = 0; index < 5; index++) {
+      const first = pool.shift();
+      const partnerIndex = pool.findIndex(card => card.answer !== first.answer &&
+        (topic !== 'principle' || !similarPrinciples(card.answer, first.answer)));
+      const [partner] = pool.splice(partnerIndex, 1);
+      tasks.push({cards: [first, partner], reverse: topic === 'measure' && index < 3});
+    }
+  }
+  return shuffled(tasks);
+}
+
+function start(mode, focus = true) {
+  let deck;
+  if (mode === 'exam') deck = matchingCards();
+  else if (mode === 'quick') {
+    deck = quickCards.map(title => ({cards: [bank.find(card => card.title === title && card.topic !== 'type')]}));
+  } else {
+    const cards = mode === 'review' ? bank.filter(card => mistakes.has(card.id)) :
+      bank.filter(card => card.topic === mode);
+    deck = shuffled(cards).map(card => ({cards: [card]}));
+  }
+  state = {mode, deck, index: 0, score: 0, checked: false};
+  document.querySelectorAll('[data-mode]').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+  });
+  render(focus);
+}
+
+function append(parent, tag, content, className) {
+  const node = document.createElement(tag);
+  if (content !== undefined) node.textContent = content;
+  if (className) node.className = className;
+  parent.append(node);
+  return node;
+}
+
+function action(label, handler, primary = false) {
+  const button = append(actions, 'button', label, primary ? 'primary' : undefined);
+  button.type = 'button';
+  button.addEventListener('click', handler);
+  return button;
+}
+
+function heading(text, focus) {
+  const title = append(exercise, 'h2', text, 'prompt');
+  title.tabIndex = -1;
+  if (focus) {
+    title.focus({preventScroll: true});
+    if (matchMedia('(max-width: 740px)').matches) {
+      const quiz = byId('quiz');
+      if (quiz.getBoundingClientRect().top < 0) quiz.scrollIntoView({block: 'start'});
+    }
+  }
+}
+
+function render(focus) {
+  exercise.replaceChildren();
+  feedback.replaceChildren();
+  actions.replaceChildren();
+  byId('mode-label').textContent = modes[state.mode];
+  byId('progress-row').hidden = !state.deck.length;
+  if (!state.deck.length) {
+    heading('Список ошибок пуст', focus);
+    append(exercise, 'p', 'После неверного ответа карточка появится здесь.');
+    action('Быстрый раунд', () => start('quick'), true);
+    return;
+  }
+  const total = state.deck.length;
+  byId('progress').max = total;
+  byId('progress').value = state.index;
+  byId('position').textContent = Math.min(state.index + 1, total) + ' / ' + total;
+  if (state.index === total) {
+    heading('Раунд завершён', focus);
+    const max = state.mode === 'exam' ? total * 2 : total;
+    append(exercise, 'p', (state.mode === 'exam' ? 'Баллы за соответствия' : 'Верные ответы') +
+      ' — ' + state.score + ' из ' + max + '.');
+    if (mistakes.size) action('Повторить ошибки (' + mistakes.size + ')', () => start('review'), true);
+    action('Начать новый раунд', () => start(state.mode), !mistakes.size);
+    return;
+  }
+
+  state.checked = false;
+  const {cards, reverse} = state.deck[state.index];
+  const answerField = reverse ? 'title' : 'answer';
+  const options = choices(cards, reverse);
+  const selected = cards.map(() => '');
+  const buttons = [];
+  const selects = [];
+  const sync = () => { check.disabled = selected.some(value => value === ''); };
+
+  if (cards.length === 1) {
+    const card = cards[0];
+    const instruction = card.topic === 'measure' && card.title.startsWith('Мензурка:') ?
+      'Что определяют по разности показаний мензурки?' : instructions[card.topic];
+    append(exercise, 'p', instruction, 'instruction');
+    heading(card.title, focus);
+    const group = append(exercise, 'div', undefined, 'options');
+    group.setAttribute('role', 'group');
+    group.setAttribute('aria-label', 'Варианты ответа');
+    options.forEach((value, index) => {
+      const button = append(group, 'button', undefined, 'option');
+      button.type = 'button';
+      button.setAttribute('aria-pressed', 'false');
+      append(button, 'span', index + 1, 'keycap').setAttribute('aria-hidden', 'true');
+      append(button, 'span', value);
+      button.addEventListener('click', () => {
+        selected[0] = value;
+        buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        sync();
+      });
+      buttons.push(button);
+    });
+  } else {
+    heading('Установи соответствие', focus);
+    append(exercise, 'p', cards[0].topic === 'measure' ?
+      (reverse ? 'Подбери прибор для измерения каждой величины.' : 'Подбери измеряемую величину к каждому прибору.') :
+      'Подбери явление или закономерность к каждому устройству.', 'instruction');
+    const choicesList = append(exercise, 'ol', undefined, 'option-list');
+    options.forEach((value, index) => {
+      const row = append(choicesList, 'li');
+      append(row, 'span', index + 1, 'keycap');
+      append(row, 'span', value);
+    });
+    const match = append(exercise, 'div', undefined, 'match');
+    cards.forEach((card, index) => {
+      const row = append(match, 'label');
+      append(row, 'span', letters[index] + '. ' + (reverse ? card.answer : card.title));
+      const select = append(row, 'select');
+      const empty = append(select, 'option', 'Цифра…');
+      empty.value = '';
+      options.forEach((value, optionIndex) => {
+        append(select, 'option', optionIndex + 1).value = value;
+      });
+      select.addEventListener('change', () => {
+        selected[index] = select.value;
+        sync();
+      });
+      selects.push(select);
+    });
+  }
+  const check = action('Проверить', () => {
+    if (state.checked || selected.includes('')) return;
+    state.checked = true;
+    const marks = cards.map((card, index) => {
+      const correct = card[answerField] === selected[index];
+      if (correct) mistakes.delete(card.id);
+      else mistakes.add(card.id);
+      return correct;
+    });
+    const points = marks.filter(Boolean).length;
+    state.score += points;
+    saveMistakes();
+    byId('progress').value = state.index + 1;
+    buttons.forEach((button, index) => {
+      if (options[index] === cards[0].answer) button.classList.add('correct');
+      else if (options[index] === selected[0]) button.classList.add('wrong');
+      button.disabled = true;
+    });
+    selects.forEach((select, index) => {
+      select.classList.add(marks[index] ? 'correct' : 'wrong');
+      select.disabled = true;
+    });
+    const code = cards.map(card => options.indexOf(card[answerField]) + 1).join('');
+    const message = cards.length > 1 ?
+      points + ' из 2. Верный код — ' + code + '.' :
+      points ? 'Верно!' : 'Верный вариант — ' + code + '.';
+    append(append(feedback, 'p'), 'strong', message);
+    cards.forEach((card, index) => {
+      const prefix = cards.length > 1 ? letters[index] + ' · ' + card[answerField] + '. ' : '';
+      append(feedback, 'p', prefix + card.note);
+    });
+    actions.replaceChildren();
+    action(state.index + 1 === state.deck.length ? 'Показать итог' : 'Следующая карточка', () => {
+      state.index += 1;
+      render(true);
+    }, true).focus({preventScroll: true});
+  }, true);
+  sync();
+}
+
+document.querySelectorAll('[data-mode]').forEach(button => {
+  button.addEventListener('click', () => start(button.dataset.mode));
+});
+saveMistakes();
+start('quick', false);
+</script>
+</body>
+</html>
